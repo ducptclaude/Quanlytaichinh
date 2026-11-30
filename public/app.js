@@ -3280,7 +3280,7 @@ function renderTpCard() {
     const coQt = rs.some((r) => r.loai === 'qt');
     // V07.28.11.26: hộp mở từ dòng con (VD Vật tư phụ) -> chỉ gói / HĐ của hạng mục đó; dòng con đầu (Vật tư chính) gồm cả HĐ không gắn gói và điều chỉnh cả nhóm
     const con = tpnCon && DTCP_TACH[code] ? tpnCon : '', dau = con && con === DTCP_TACH[code][0];
-    if (con) { ky = ky.filter((r) => dtcpConOf(r, code) === con); if (!dau) { rows = []; dc = []; } }
+    if (con) { ky = ky.filter((r) => dtcpConOf(r, code) === con); dc = dc.filter((r) => (r.nhom_con || DTCP_TACH[code][0]) === con); if (!dau) rows = []; } // điều chỉnh cả nhóm theo hạng mục ghi trên dòng
     const hdG = ky.flatMap(hdCua);
     return { rows, ky, dc, coQt, own, hdG, v: (k) => (con ? ky.reduce((a, r) => a + goiSv(r, k), 0) + dc.reduce((a, r) => a + svL(r), 0) : nhomSvB(code, k, b)) + tdSum(rows, k),
       // V03.28.11.26: cộng cả CP khác (đã trả = lần thanh toán, còn lại = giá trị TĐ − đã trả) – khớp dòng CP khác

@@ -2,6 +2,12 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V01.30.11.26 – Chặn xem mã / công cụ lập trình / sao chép cho mọi vai trừ Quản trị
+- public/bao-ve.js: chongSaoChep bật cho mọi tài khoản trừ Quản trị (trước: chỉ Chỉ xem / khách). Chặn chuột phải, bôi đen, sao chép / cắt, kéo, Ctrl+S / U, F12, Ctrl+Shift+I / J / C / K; console im lặng. Ô nhập vẫn gõ / dán / sao chép. Ctrl+P (in) chỉ chặn vai Chỉ xem / khách.
+- Dò công cụ lập trình: đổi từ đoán độ hẹp cửa sổ (dễ che nhầm khi mở thanh bên Edge) sang điểm dừng (debugger) – mở công cụ thì trang dừng + che nội dung.
+- Sửa kèm (V07): hộp HĐ › lọc theo hạng mục – "Điều chỉnh cả nhóm" theo đúng hạng mục ghi trên dòng (trước dồn về Vật tư chính). Bài luong bấm đúng nút Vật tư phụ.
+- Kiểm tra: chan-xem-ma 5 (mới: Quản trị không chặn, QS bị chặn, ô nhập sao chép được, in được), luong 17, hd-hang-muc 5, mot-bang 8, sau-viec 13, cpk-thanh-toan 6, tester 4518 – 0 lỗi; dò giao diện 0 lỗi, không tràn.
+
 ## V07.28.11.26 – Nút "HĐ ›" ở từng dòng con (Vật tư chính / phụ), mở thẳng phần của hạng mục
 - Bảng DT-CP: dòng cha "Vật tư" bỏ nút; dòng Vật tư chính / Vật tư phụ có "HĐ ›" (như "Chi tiết ›" ở dòng lương).
 - Hộp HĐ › lọc theo hạng mục (tpnCon khi vẽ hộp): chỉ gói / HĐ của hạng mục; dòng con đầu (Vật tư chính) gồm cả HĐ không gắn gói và điều chỉnh cả nhóm; tiêu đề ghi tên hạng mục.

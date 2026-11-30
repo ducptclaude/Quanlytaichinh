@@ -61,7 +61,7 @@ let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; 
     await api(`/api/du-an/${i}/du-tru`, { method: 'POST', body: JSON.stringify({ nhom: 'vat_tu', nhom_con: 'phu', loai: 'dc', dtcp: true, noi_dung: 'DT-CP TĐ2 · điều chỉnh (cũ)', so_tien: 45000000, vat: 10, ngay: '2026-11-26' }) }); }, da);
   await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach((d) => d.close()); return loadCost(); }); await p.waitForTimeout(1500);
   const vt0 = await p.evaluate(() => (costData.cp_nhom.find((n) => n.code === 'vat_tu')?.gt || []).map((x) => Math.round(x)));
-  await p.click('.dtcp-table [data-dtcphd="vat_tu"]'); await p.waitForTimeout(600); if (await p.$('#dtcp-hd-dlg[open]')) { await p.click('#dtcp-hd-dlg [data-hdb]'); await p.waitForTimeout(500); }
+  await p.click('.dtcp-table [data-dtcphd="vat_tu"][data-con="phu"]'); await p.waitForTimeout(600); if (await p.$('#dtcp-hd-dlg[open]')) { await p.click('#dtcp-hd-dlg [data-hdb]'); await p.waitForTimeout(500); }
   chk('hộp chi tiết có nút "Gộp vào gói"', Boolean(await p.$('#tpn-dlg [data-gopdc]')));
   await p.click('#tpn-dlg [data-gopdc]'); await p.waitForTimeout(2500);
   const vt1 = await p.evaluate(() => (costData.cp_nhom.find((n) => n.code === 'vat_tu')?.gt || []).map((x) => Math.round(x)));

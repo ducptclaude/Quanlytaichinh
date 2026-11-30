@@ -1,6 +1,6 @@
 // BẢO VỆ DỮ LIỆU TRÊN TRANG (chạy sau app.js)
 //  1. Dấu chìm (chỉ Chỉ xem / khách): tên người xem + tên đăng nhập + giờ in mờ phủ toàn trang và trên bản in / PDF -> lộ ảnh chụp là biết ai làm lộ.
-//  2. Vai Chỉ xem / khách: chặn chuột phải, bôi đen, sao chép, lưu trang, xem mã nguồn, công cụ lập trình (F12).
+//  2. Mọi tài khoản trừ Quản trị (V01.30.11.26; trước chỉ Chỉ xem / khách): chặn chuột phải, bôi đen, sao chép, lưu trang, xem mã nguồn, công cụ lập trình (F12); console im lặng.
 //  3. Xác thực 2 lớp: bật / tắt ở mục Cá nhân; bắt buộc theo vai -> hiện màn hình thiết lập.
 //  4. Quản trị: Cài đặt -> Bảo mật nâng cao (bắt buộc 2 lớp, gỡ 2 lớp) + Sao lưu dữ liệu (tự động 02:00, sao lưu ngay, tải về).
 (function () {
@@ -32,25 +32,27 @@
   }
 
   // ================= 2. CHỐNG SAO CHÉP (Chỉ xem / khách) =================
-  function chongSaoChep() {
+  function chongSaoChep(laXem) {
     document.documentElement.classList.add('bv-khoa');
     const oNhap = (t) => t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]');
     const chan = (e) => { if (!oNhap(e.target)) { e.preventDefault(); return false; } };
     ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach((ev) => document.addEventListener(ev, chan, true));
     document.addEventListener('keydown', (e) => {
       const k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey;
-      const cam = k === 'f12' || (c && ['s', 'u', 'p'].includes(k)) || (c && e.shiftKey && ['i', 'j', 'c', 'k'].includes(k)) || (e.metaKey && e.altKey && ['i', 'j', 'c', 'u'].includes(k));
+      const cam = k === 'f12' || (c && ['s', 'u'].includes(k)) || (laXem && c && k === 'p') || (c && e.shiftKey && ['i', 'j', 'c', 'k'].includes(k)) || (e.metaKey && e.altKey && ['i', 'j', 'c', 'u'].includes(k));
       if (cam || (c && ['c', 'x', 'a'].includes(k) && !oNhap(e.target))) { e.preventDefault(); e.stopPropagation(); return false; }
     }, true);
+    // Cửa sổ console: không in thông tin hệ thống ra (chỉ còn 1 dòng cảnh báo)
+    try { ['log', 'info', 'debug', 'warn', 'table', 'dir', 'trace'].forEach((m) => { console[m] = () => {}; }); console.clear?.(); } catch { /* bỏ qua */ }
     // Mở công cụ lập trình (cửa sổ trong bị thu hẹp bất thường) -> che nội dung
     const che = document.createElement('div');
     che.id = 'bv-che'; che.hidden = true;
     che.textContent = 'Nội dung được bảo vệ. Đóng công cụ lập trình của trình duyệt (F12) để tiếp tục xem.';
     document.body.appendChild(che);
-    setInterval(() => {
-      const mo = window.outerWidth - window.innerWidth > 200 || window.outerHeight - window.innerHeight > 220;
-      che.hidden = !mo;
-    }, 1500);
+    // V01.30.11.26: dò bằng điểm dừng – công cụ lập trình đang mở thì trình duyệt dừng lại ở đây (không dùng được), đóng thì chạy qua ngay.
+    //  (Bỏ cách đoán theo độ hẹp cửa sổ: dễ che nhầm khi mở thanh bên của Edge.)
+    const dung = () => { debugger; }; // eslint-disable-line no-debugger
+    setInterval(() => { const t = performance.now(); dung(); che.hidden = performance.now() - t < 120; }, 1500);
   }
 
   // ================= 3. XÁC THỰC 2 LỚP – mục Cá nhân =================
@@ -192,7 +194,8 @@
     try { me = await api('/api/auth/me'); } catch { return; }
     if (!me) return;
     // Dấu chìm + chặn sao chép: chỉ vai Chỉ xem và tài khoản khách
-    if (me.role === 'viewer' || me.khach) { giuDauChim(); chongSaoChep(); }
+    if (me.role === 'viewer' || me.khach) giuDauChim();
+    if (me.role !== 'admin') chongSaoChep(me.role === 'viewer' || me.khach); // V01.30.11.26: Quản trị không bị chặn (người dùng yêu cầu): chặn xem mã / công cụ lập trình / sao chép cho MỌI tài khoản (ô nhập vẫn gõ, dán, sao chép được)
     // Cá nhân: thêm khung 2 lớp (khách không có mục Cá nhân)
     const prof = document.querySelector('#tab-profile');
     if (prof && !me.khach) {
