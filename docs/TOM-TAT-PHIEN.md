@@ -2,6 +2,8 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V16.01.12.26 – Chữ thẻ hộp HĐ đầu vào đậm hơn (font-weight 800)
+
 ## V15.01.12.26 – Thẻ hộp HĐ đầu vào: thanh chia đôi đầy khung, chữ hoa semi-bold, bỏ số
 - Theo người dùng: giữ kiểu thanh chia đôi đầy khung (như V13), bỏ ① ② và bỏ dòng số gợi ý; chữ HOA, đậm vừa: "GIÁ TRỊ HĐ / PL" · "THANH TOÁN". hd-2the 13 ĐẠT.
 

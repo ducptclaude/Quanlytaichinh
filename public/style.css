@@ -4108,7 +4108,7 @@ dialog.pv-dlg { width: min(760px, calc(100vw - 24px)); }
 /* V13.01.12.26: hộp HĐ đầu vào – 2 thẻ Giá trị HĐ / PL · Thanh toán (thanh chia đôi, đầy khung) */
 .tp-tabs { display: flex; gap: 4px; margin: 14px 0 6px; padding: 4px; border-radius: 12px; background: color-mix(in srgb, var(--fg-navy) 7%, transparent); border: 1px solid var(--border); }
 .tp-tabs button { flex: 1 1 0; min-height: 38px; padding: 8px 12px; border-radius: 9px; border: 0; background: transparent; box-shadow: none; cursor: pointer;
-  font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); transition: color .15s, background .15s; }
+  font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); transition: color .15s, background .15s; }
 .tp-tabs button:hover { color: var(--fg-navy); }
 .tp-tabs button.on { background: var(--card); color: var(--fg-navy); box-shadow: 0 1px 3px rgba(15,23,42,.12); }
 .tp-kpi-go { cursor: pointer; }
