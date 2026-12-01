@@ -1,5 +1,7 @@
 /* Từ điển Tiếng Việt → English (thuật ngữ ngành xây dựng). Tự sinh – sửa câu dịch tại đây. {} = chỗ số liệu. */
 window.BKS_EN = {
+"+ Hợp đồng": "+ Contract",
+"Thao tác ▾": "Actions ▾",
 "Không ký (gói đóng)": "Not signed (package closed)",
 "Gói đã đóng: chỉ tính HĐ đã ký + mua lẻ – phần việc chưa ký không tính": "Package closed: only signed contracts + direct purchases count – unsigned work items excluded",
 "— không chọn —": "— none —",

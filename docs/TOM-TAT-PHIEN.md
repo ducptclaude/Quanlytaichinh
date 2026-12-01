@@ -2,6 +2,10 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V23.01.12.26 – Hộp HĐ ›: các nút mỗi dòng gộp vào 1 nút "Thao tác ▾"
+- Dòng có từ 2 nút (gói: + Phần việc / + Hợp đồng / ± Gói / Đóng gói; phần việc: + Hợp đồng / Sửa / Lịch sử / Xoá) → 1 nút "Thao tác ▾" mở danh sách thả xuống (đặt theo nút, không bị khung bảng cắt; Esc / bấm ra ngoài / cuộn thì đóng). Dòng 1 nút (Chi tiết, Lịch sử gói, ± Nhóm) giữ nguyên. Trong danh sách ghi đầy đủ "Hợp đồng" thay "HĐ".
+- Kiểm tra: pv-noi-hd 30 · goi-td2 7 · luong 17 · cp-khac 13 · cpk-thanh-toan 8 · nhom-ps 13.
+
 ## V22.01.12.26 – Hộp "Sửa phần việc": chọn "Đã ký HĐ" có nút "+ Tạo HĐ mới"
 - Trước: "Đã ký HĐ" chỉ nối được HĐ đã có, không có chỗ nhập HĐ mới. Nay (TĐ2, chưa chọn HĐ có sẵn): nút "+ Tạo HĐ mới cho phần việc này" → mở form HĐ đầy đủ (số HĐ, ngày ký, giá trị, VAT), phần việc chọn sẵn, mang theo đối tác / giá trị đang gõ; lưu xong phần việc tự nối HĐ. TĐ1: ghi chú "HĐ ký cho gói nhập ở TĐ2". pv-noi-hd 28 ĐẠT.
 

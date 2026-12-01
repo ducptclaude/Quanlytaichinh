@@ -3160,6 +3160,28 @@ function openTpNhom(b, code, con = '') {
   renderTpNhom();
   if (!dlg.open) dlg.showModal();
 }
+// V23.01.12.26: dòng có từ 2 nút trở lên -> gộp vào 1 nút "Thao tác ▾" (danh sách thả xuống); 1 nút thì giữ nguyên
+function gopNut(root) {
+  $$('td.tp-act', root).forEach((td) => {
+    const bs = [...td.querySelectorAll(':scope > button')]; if (bs.length < 2) return;
+    const wrap = document.createElement('div'); wrap.className = 'act-menu';
+    wrap.innerHTML = '<button type="button" class="sm act-toggle" aria-haspopup="true" aria-expanded="false" title="Các thao tác của dòng này">Thao tác ▾</button><div class="act-list" role="menu" hidden></div>';
+    const list = wrap.querySelector('.act-list');
+    bs.forEach((b) => { if (/HĐ/.test(b.textContent)) b.textContent = b.textContent.replace(/HĐ/g, 'Hợp đồng'); b.classList.add('act-item'); b.setAttribute('role', 'menuitem'); list.appendChild(b); });
+    td.appendChild(wrap);
+  });
+}
+function dongMenuNut() { $$('.act-list:not([hidden])').forEach((l) => { l.hidden = true; l.previousElementSibling?.setAttribute('aria-expanded', 'false'); }); }
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('.act-toggle');
+  if (!t) { if (!e.target.closest('.act-list')) dongMenuNut(); else setTimeout(dongMenuNut, 0); return; }
+  const l = t.nextElementSibling, mo = l.hidden; dongMenuNut(); if (!mo) return;
+  l.hidden = false; t.setAttribute('aria-expanded', 'true');
+  const r = t.getBoundingClientRect(), h = l.offsetHeight, w = l.offsetWidth; // đặt cố định theo nút (không bị khung bảng cắt)
+  l.style.top = `${r.bottom + 4 + h > innerHeight ? Math.max(8, r.top - h - 4) : r.bottom + 4}px`; l.style.left = `${Math.max(8, Math.min(r.right - w, innerWidth - w - 8))}px`;
+}, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.querySelector('.act-list:not([hidden])')) { e.stopPropagation(); dongMenuNut(); } }, true);
+addEventListener('scroll', dongMenuNut, true);
 function renderTpNhom() {
   const dlg = $('#tpn-dlg'); if (!dlg || !TPV || !tpnCur) return;
   const { kTd, loaiCodes, loaiData, loaiBlock, so3, tt2, nhTen } = TPV, { b, code } = tpnCur;
@@ -3179,6 +3201,7 @@ function renderTpNhom() {
     ${TPV.edit && code ? `<div class="tpn-them"><button type="button" class="sm primary" data-nhhd="${esc(code)}|${b}">+ HĐ</button><button type="button" class="sm" data-nhcp="${esc(code)}|${b}">+ CP khác</button>${hintI(`${kTd === 1 ? 'Thêm vào TĐ1 (ký HĐ)' : `Phát sinh tại TĐ${kTd}: ${kTd === 2 ? 'TĐ1' : 'TĐ1, TĐ2'} = 0`}. CP khác: chi phí của nhóm không thuộc HĐ thầu phụ nào. Bấm số HĐ (hoặc Chi tiết) để mở bảng nhập HĐ/PL, điều chỉnh, thanh toán; ▸ ở gói: thu gọn / mở các HĐ; nút ở dòng nhóm: sửa gói / điều chỉnh / quyết toán cả nhóm.`)}</div>` : ''}
 `;
   if (kTd === 1) $$('td.c-tt', dlg).forEach((td) => { td.innerHTML = '<span class="muted">—</span>'; });
+  gopNut(dlg);
 }
 function renderTpCard() {
   const tatCa = costData.thau_phu;

@@ -25,7 +25,7 @@ let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; 
   chk('dòng gói hiện "chưa ký HĐ 15"', /chưa ký HĐ\s*15/.test(await chip()), await chip());
   if (SP) await (await p.$('#tpn-dlg')).screenshot({ path: `${SP}/goi-td2.png` });
   chk('có nút ± Gói', Boolean(await p.$('#tpn-dlg [data-goidc]')));
-  await p.click('#tpn-dlg [data-goidc]'); await p.waitForTimeout(2000);
+  await p.evaluate(() => document.querySelector('#tpn-dlg [data-goidc]').click()); await p.waitForTimeout(2000);
   chk('± Gói 160: TĐ2 thầu phụ = 160', (await TP()) === 160e6, String(await TP()));
   await moHd();
   chk('sau ± Gói: "chưa ký HĐ 10"', /chưa ký HĐ\s*10/.test(await chip()), await chip());
