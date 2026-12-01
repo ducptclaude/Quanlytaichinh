@@ -3307,10 +3307,13 @@ function renderTpCard() {
   // V06.01.12.26: phần việc chưa ký HĐ của gói (khu Gói & Thầu phụ) + còn lại chưa giao – chỉ để xem; + HĐ: tạo HĐ cho phần việc
   const pvRows = (r, coQt, hdHien = new Set()) => { // hdHien: HĐ đang hiện ngay dưới gói (phần việc đã ký của HĐ đó hiện bằng nhãn trên dòng HĐ)
     const ds = r.la_cp ? [] : pvCuaGoi(r.id); if (!ds.length) return '';
-    const vat = 1 + (Number(r.vat) || 0) / 100, sv = (x) => Math.round((Number(x.gia_tri) || 0) * vat);
+    // V20.01.12.26: đã ký + nối HĐ -> giá trị HĐ sau VAT tại TĐ đang xem (TĐ1 = giá trị ký, TĐ2 = sau điều chỉnh, TĐ3 = quyết toán; VAT theo HĐ); chưa ký -> giá trị phần việc × VAT gói
+    const vat = 1 + (Number(r.vat) || 0) / 100, hdOf = (x) => (x.trang_thai === 'da_ky' && x.hd_id ? (costData.thau_phu || []).find((c) => c.id === x.hd_id) : null);
+    const svK = (x, k) => { const h = hdOf(x); return h ? (k === 1 ? kySv(h) : tpTdSv(h, k)) : Math.round((Number(x.gia_tri) || 0) * vat); }, sv = (x) => svK(x, kTd);
     const coHd = edit && kTd === 2 && !coQt && r.tinh_trang !== 'dong';
     const goiDong = kTd > 1 && r.tinh_trang === 'dong'; // V11.01.12.26: gói đã đóng -> phần việc chưa ký không tính (chỉ HĐ đã ký + mua lẻ)
-    const G = goiSv(r, kTd), giao = ds.reduce((a, x) => a + sv(x), 0), con = G - giao;
+    const le = leGoi(r.id, 'sau_vat', kTd); // mua lẻ đã gắn gói (đã chi, không phải phần việc)
+    const G = goiSv(r, kTd), giao = ds.reduce((a, x) => a + sv(x), 0), con = G - giao - le;
     // phần việc chưa ký của gói đã đóng: mờ, không giá trị, không tính
     const pvDong = (x) => `<tr class="tv-child tp-r-pv tp-r-pv-dong"><td class="num muted"></td>
       <td class="tp-hd"><div class="tp-l1"><span class="muted tp-arr">·</span><span class="tp-pv-ten">${esc(x.ten)}</span> <span class="pv-st pv-s0" title="Gói đã đóng – không ký thêm HĐ; phần việc này không tính vào chi phí (Mở lại gói thì tính lại)">Không ký (gói đóng)</span></div><div class="tp-m-dt">${esc(x.doi_tac || '')}</div></td>
@@ -3323,7 +3326,7 @@ function renderTpCard() {
     const pvKy = (x) => { const h = (costData.thau_phu || []).find((c) => c.id === x.hd_id); return `<tr class="tv-child tp-r-pv tp-r-pv-ky"><td class="num muted"></td>
       <td class="tp-hd"><div class="tp-l1"><span class="muted tp-arr">·</span><span class="tp-pv-ten">${esc(x.ten)}</span>${kTd > 1 && G && x.gia_tri ? ` <span class="muted small">${pcG(x)} gói</span>` : ''} <span class="pv-st pv-s2" title="Phần việc đã ký HĐ – giá trị theo HĐ (HĐ + PL)">✓ Đã ký HĐ</span>${h ? ` <button type="button" class="link-btn small" data-tpopen="${h.id}" title="Mở HĐ đầu vào">${esc(h.so_ma)}</button>` : ''}</div><div class="tp-m-dt">${esc(x.doi_tac || '')}</div></td>
       <td class="c-dt tp-dt">${x.doi_tac ? esc(x.doi_tac) : '<span class="muted">—</span>'}</td>
-      <td class="num c-prev">${kTd > 1 ? gtPv(x) : ''}</td><td class="num" title="Đã ký HĐ – trước VAT ${money(x.gia_tri)}">${gtPv(x)}</td><td class="num muted small">${kTd === 1 ? pcG(x) : '='}</td>
+      <td class="num c-prev">${kTd > 1 ? mtr(svK(x, kTd - 1)) : ''}</td><td class="num" title="Đã ký HĐ – giá trị HĐ sau VAT tại TĐ${kTd}${h ? ' (HĐ ' + esc(h.so_ma) + ')' : ''}">${gtPv(x)}</td>${kTd === 1 ? `<td class="num muted small">${pcG(x)}</td>` : ssCell(svK(x, kTd), svK(x, kTd - 1))}
       <td class="num muted">—</td><td class="num muted">—</td>
       <td class="row-actions tp-act">${edit && kTd < 3 ? `<button class="sm" data-pvsua="${x.id}" title="Xem / sửa phần việc">Sửa</button>` : ''}<button class="sm" data-pvls="${x.id}" title="Lịch sử phần việc (không xoá được)">Lịch sử</button></td></tr>`; };
     const dong = ds.filter((x) => !(x.trang_thai === 'da_ky' && x.hd_id && hdHien.has(x.hd_id))).map((x) => x.trang_thai === 'da_ky' && x.hd_id ? pvKy(x) : goiDong ? pvDong(x) : `<tr class="tv-child tp-r-pv"><td class="num muted"></td>
@@ -3334,7 +3337,9 @@ function renderTpCard() {
       <td class="row-actions tp-act">${coHd ? `<button class="sm" data-pvhd="${x.id}" data-goi="${r.id}" title="Tạo HĐ cho phần việc này: tự điền đối tác, giá trị; lưu xong phần việc chuyển Đã ký HĐ">+ HĐ</button>` : ''}${edit && kTd < 3 ? `<button class="sm" data-pvsua="${x.id}" title="Sửa tên, trạng thái, đối tác, giá trị">Sửa</button>` : ''}<button class="sm" data-pvls="${x.id}" title="Lịch sử phần việc (không xoá được)">Lịch sử</button>${edit && kTd < 3 ? `<button class="sm danger" data-pvxoa="${x.id}" title="Xoá phần việc (giữ lịch sử)">Xoá</button>` : ''}</td></tr>`).join('');
     if (goiDong) return dong + `<tr class="tv-child tp-r-pv tp-r-pvcon"><td class="num muted"></td><td class="tp-hd"><div class="tp-l1"><span class="muted tp-arr">·</span><i>Gói đã đóng: chỉ tính HĐ đã ký + mua lẻ – phần việc chưa ký không tính</i></div></td><td class="c-dt tp-dt"></td>
       <td class="num muted c-prev"></td><td class="num muted"></td><td class="num muted"></td><td class="num muted"></td><td class="num muted"></td><td class="row-actions tp-act"><button class="sm" data-pvlsg="${r.id}" title="Lịch sử mọi phần việc của gói">Lịch sử gói</button></td></tr>`;
-    return dong + `<tr class="tv-child tp-r-pv tp-r-pvcon"><td class="num muted"></td><td class="tp-hd"><div class="tp-l1"><span class="muted tp-arr">·</span><i>${con < 0 ? 'Phần việc vượt gói' : 'Còn lại chưa giao'}</i></div></td><td class="c-dt tp-dt"></td>
+    const leRow = le ? `<tr class="tv-child tp-r-pv tp-r-pvle"><td class="num muted"></td><td class="tp-hd"><div class="tp-l1"><span class="muted tp-arr">·</span><span class="tp-pv-ten">Mua lẻ đã chi</span> <span class="muted small">(gắn gói, không qua HĐ)</span></div></td><td class="c-dt tp-dt"></td>
+      <td class="num muted c-prev">${kTd > 1 ? mtr(leGoi(r.id, 'sau_vat', kTd - 1)) : ''}</td><td class="num">${mtr(le)}</td><td class="num muted small">${kTd === 1 && G ? Math.round((le / G) * 100) + '%' : ''}</td><td class="num muted"></td><td class="num muted"></td><td class="row-actions tp-act"></td></tr>` : '';
+    return dong + leRow + `<tr class="tv-child tp-r-pv tp-r-pvcon"><td class="num muted"></td><td class="tp-hd"><div class="tp-l1"><span class="muted tp-arr">·</span><i>${con < 0 ? 'Phần việc vượt gói' : 'Còn lại chưa giao'}</i></div></td><td class="c-dt tp-dt"></td>
       <td class="num muted c-prev"></td><td class="num muted ${con < 0 ? 'neg' : ''}"><i>${mtr(Math.abs(con))}</i></td><td class="num muted small">${kTd === 1 && G ? Math.round((Math.abs(con) / G) * 100) + '%' : ''}</td><td class="num muted"></td><td class="num muted"></td><td class="row-actions tp-act"><button class="sm" data-pvlsg="${r.id}" title="Lịch sử mọi phần việc của gói">Lịch sử gói</button></td></tr>`;
   };
   // Số liệu 1 loại (nhóm) trong 1 HĐ CĐT: gói + đợt điều chỉnh nhóm + HĐ ngoài gói

@@ -2,6 +2,12 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V20.01.12.26 – Sửa theo rà soát số liệu (revi) – người dùng duyệt "ok cả 3"
+- **"Còn lại chưa giao"** (hộp HĐ ›): (1) phần việc đã ký HĐ = giá trị HĐ sau VAT tại đúng TĐ đang xem (TĐ1 ký · TĐ2 sau điều chỉnh · TĐ3 quyết toán); (2) VAT theo từng dòng HĐ, không theo VAT gói; (3) trừ mua lẻ đã gắn gói + hiện dòng "Mua lẻ đã chi". Máy chủ: giá trị phần việc theo HĐ dùng TĐ2 (sau điều chỉnh) khi TĐ1 đã trình/duyệt; giá trị ký bỏ dòng phát sinh TĐ3.
+- Lỗi nhỏ: nhớ số gói gốc chỉ khi tự tăng đã ghi / đang chờ duyệt; yêu cầu chưa duyệt / đã huỷ thì không báo nhầm "đã sửa tay". "Tháng hiện tại" của tình trạng dự án lấy theo giờ Việt Nam (khớp phần còn lại).
+- Kiểm tra: bài mới `pv-con-lai` 7 ĐẠT · pv-noi-hd 26 · pv-giam 12 · phan-viec 37 · doi-chieu-cp 73 khớp · tester 4.518.
+- Còn chờ: dựng ca thử Dashboard ↔ Báo cáo với HĐ CĐT quyết toán kiểu mới (revi mục 5).
+
 ## V19.01.12.26 – TĐ1 (và gói thu gọn): phần việc đã ký HĐ vẫn hiện để cộng khớp
 - Hộp HĐ ›: phần việc "Đã ký HĐ" mà HĐ không hiện ngay dưới gói (TĐ1, hoặc gói đang thu gọn) nay hiện dòng riêng: nhãn xanh "✓ Đã ký HĐ" + số HĐ (bấm mở HĐ), giá trị theo HĐ → gói = đã ký + dự kiến + còn lại chưa giao. Gói mở ở TĐ2/TĐ3 vẫn hiện bằng nhãn trên dòng HĐ (không lặp). pv-noi-hd 26 ĐẠT.
 
