@@ -2,6 +2,10 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V05.01.12.26 – Reset đúng dự án DA-05 (mã trên web là "DA-05", không phải DEMO-05)
+- Lệnh reset 1 lần đổi sang mã `DA-05` (dấu `reset_da05_01122026`), vẫn sao lưu toàn bộ trước khi xoá ("Trước khi reset số DA-05"). Cùng phạm vi xoá như V04.
+- Lưu ý: V04 tìm "DEMO-05" – nếu web có dự án DEMO-05 thì nó đã bị reset (có bản sao lưu "Trước khi reset số DEMO-05").
+
 ## V04.01.12.26 – Reset số Doanh thu – Chi phí dự án mẫu DEMO-05 (giữ dự án)
 - Người dùng yêu cầu reset DEMO-05 để nhập lại. Lệnh chạy **1 lần** khi máy chủ khởi động (dấu `reset_demo05_01122026` trong cài đặt), **sao lưu toàn bộ trước khi xoá** (Cài đặt › Sao lưu: "Trước khi reset số DEMO-05").
 - Xoá: HĐ CĐT / phụ lục / nghiệm thu / tiền về, dự trù, HĐ đầu vào (+ phụ lục, thanh toán), lần chi, điều chỉnh, phần việc, thông báo, hồ sơ chờ duyệt, ngày TĐ; trạng thái TĐ1–3 về "đang lập"; % / tiền gián tiếp – tài chính, DT-CP dự kiến về trống. Giữ mã, tên, CĐT, địa điểm, ảnh.
