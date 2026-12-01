@@ -3684,7 +3684,7 @@ function renderTpDlg() {
       <div class="kpi tp-kpi-go" data-tptab="tt" title="Xem / nhập thanh toán"><div class="label">Giá trị thanh toán</div><div class="value">${dvm(c.da_tt)}</div><div class="sub">${c.pays.length} lần</div></div>
       <div class="kpi tp-kpi-go" data-tptab="tt" title="Xem / nhập thanh toán"><div class="label">Giá trị còn lại</div><div class="value ${c.con_lai < 0 ? 'neg' : ''}">${dvm(c.con_lai)}</div><div class="sub">= HT/QT − Thanh toán</div></div>
     </div>
-    <div class="tp-tabs" role="tablist"><button type="button" role="tab" data-tptab="gt" class="${tpTab === 'gt' ? 'on' : ''}">① Giá trị HĐ / PL<span class="muted small"> · ${dvm(c.hd_sau_vat)}</span></button><button type="button" role="tab" data-tptab="tt" class="${tpTab === 'tt' ? 'on' : ''}">② Thanh toán<span class="muted small"> · ${c.pays.length} lần · còn ${dvm(c.con_lai)}</span></button></div>
+    <div class="tp-tabs" role="tablist"><button type="button" role="tab" data-tptab="gt" class="${tpTab === 'gt' ? 'on' : ''}"><span class="tp-tab-t">Giá trị HĐ / PL</span><span class="tp-tab-s">${c.so_pl ? `HĐ + ${c.so_pl} PL` : 'HĐ gốc'} · ${dvm(c.hd_sau_vat)}</span></button><button type="button" role="tab" data-tptab="tt" class="${tpTab === 'tt' ? 'on' : ''}"><span class="tp-tab-t">Thanh toán</span><span class="tp-tab-s">${c.pays.length} lần · còn lại ${dvm(c.con_lai)}</span></button></div>
     <div class="tp-pane" data-pane="gt" ${tpTab === 'gt' ? '' : 'hidden'}>
     <h4>Giá trị HĐ / PL</h4>
     <div data-td-mode class="td-mode"></div>
