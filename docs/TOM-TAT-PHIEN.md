@@ -2,6 +2,13 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V08.01.12.26 – Phần việc ↔ gói đồng bộ: hiển thị đúng cột + gói tự GIẢM (người dùng duyệt A + B)
+- **A. Hiển thị** (hộp HĐ ›): dòng phần việc ghi giá trị ở cả cột TĐ trước và TĐ đang xem (phần việc = 1 số chung TĐ1→TĐ3); cột ± ghi "="; "% gói" đặt cạnh tên (TĐ2/3), TĐ1 vẫn ở cột tỷ trọng.
+- **B. Gói tự giảm:** tổng phần việc giảm (sửa / xoá) → chỉ bớt phần gói đã **tự tăng**, không thấp hơn số gói gốc; ± Gói / sửa gói tay giữ nguyên.
+  TĐ1 đang lập: gói TĐ1 về MAX(số gốc trước tự tăng, tổng phần việc) – bảng mới `pv_tu_tang` (goi_id, goc, gan); gói đã sửa tay sau lần tự tăng thì không tự giảm.
+  TĐ1 đã trình / duyệt: bớt / xoá các đợt điều chỉnh TĐ2 "Tự tăng gói…" (mới nhất trước). Người nhập không có quyền duyệt → hồ sơ chờ duyệt; hồ sơ tự tăng còn chờ của gói bị huỷ khi phần việc giảm. Lịch sử gói ghi "Giảm gói".
+- Kiểm tra: bài mới `pv-giam` 11 ĐẠT · pv-noi-hd 21 · phan-viec 37 · kiem-tra-goi 246.
+
 ## V07.01.12.26 – Gộp khu "Gói & Thầu phụ" vào Chi phí › HĐ › (bỏ mục menu riêng)
 - Bỏ mục "Gói & Thầu phụ" ở menu Nhập liệu và thanh chuyển nhanh. Phần việc làm ngay trong hộp **HĐ ›** của dòng nhóm: dòng gói có **+ Phần việc**; dòng phần việc có + HĐ (TĐ2), Sửa, Lịch sử, Xoá; dòng "Còn lại chưa giao" có Lịch sử gói; nhãn phần việc trên HĐ bấm để sửa. Lưu xong hộp vẽ lại tại chỗ.
 - Bỏ công tắc bật / tắt theo dự án (máy chủ không chặn "chưa bật" nữa). Hướng dẫn thêm quy tắc "Gói → Phần việc → HĐ".

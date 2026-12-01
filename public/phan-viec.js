@@ -134,7 +134,7 @@ function pvMoForm(goiId, pvId) {
 function pvBao(v) {
   document.querySelectorAll('.dy-toast').forEach((t) => t.remove());
   const t = document.createElement('div'); t.className = 'dy-toast pv-toast';
-  t.innerHTML = `⚠ Phần việc vượt gói +${esc(pvTien(v.vuot))} (${esc(v.td)}). ${esc(v.thong_diep)}`;
+  t.innerHTML = v.giam ? `↓ Phần việc giảm → gói bớt phần đã tự tăng −${esc(pvTien(v.giam))} (${esc(v.td)}). ${esc(v.thong_diep)}` : `⚠ Phần việc vượt gói +${esc(pvTien(v.vuot))} (${esc(v.td)}). ${esc(v.thong_diep)}`;
   document.body.appendChild(t); setTimeout(() => t.classList.add('on'), 20); setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 400); }, 12000);
 }
 // ---------- Lịch sử ----------
@@ -166,7 +166,7 @@ document.addEventListener('click', async (e) => {
     if (t.dataset.pvxoa) {
       const x = PV.d.pv.find((y) => y.id === Number(t.dataset.pvxoa));
       if (!x || !confirm(`Xoá phần việc "${x.ten}"? Lịch sử vẫn được giữ.`)) return;
-      await api(`/api/phan-viec/${x.id}`, { method: 'DELETE' }); return pvXong();
+      const r = await api(`/api/phan-viec/${x.id}`, { method: 'DELETE' }); await pvXong(); if (r?.vuot) pvBao(r.vuot); return;
     }
     if (t.dataset.pvls) { const x = PV.d.pv.find((y) => y.id === Number(t.dataset.pvls)); return pvLichSu('pv=' + t.dataset.pvls, 'Phần việc "' + (x?.ten || '') + '"'); }
     if (t.dataset.pvlsg) { const g = PV.d.goi.find((y) => y.id === Number(t.dataset.pvlsg)); return pvLichSu('goi=' + t.dataset.pvlsg, 'Gói "' + (g?.ten || '') + '" – mọi phần việc'); }
