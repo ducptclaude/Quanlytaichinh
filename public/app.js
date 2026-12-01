@@ -185,7 +185,6 @@ let dash = { du_an: [] };
 const dashById = () => new Map(dash.du_an.map((d) => [d.id, d]));
 // Danh sách dự án: số liệu Thực hiện, trước VAT (xem đủ các lớp / VAT ở tab Báo cáo)
 const DSTATE = { vat: 'gt', lop: 'th' };
-const LOP = { dk: 'du_kien', th: 'thuc_hien' };
 
 async function loadProjects() {
   let tt;
@@ -1587,7 +1586,6 @@ async function loadCost() {
 const HDV = ['thau_phu', 'vat_tu', 'nhan_cong', 'may_moc']; // thứ tự hiển thị: Thầu phụ, Vật tư, Nhân công, MMTB
 const TPN = () => META.tp_nhom || { thau_phu: 'Thầu phụ', vat_tu: 'Vật tư', may_moc: 'Máy móc thiết bị', nhan_cong: 'Nhân công giao khoán' };
 const TP_DT = { thau_phu: 'Nhà thầu phụ', vat_tu: 'Nhà cung cấp', may_moc: 'Đơn vị cho thuê / cung cấp', nhan_cong: 'Tổ đội / nhà thầu nhân công' };
-const TP_TAG = { thau_phu: 'TP', vat_tu: 'VT', may_moc: 'MMTB', nhan_cong: 'NC' };
 const LE_NHOM = ['vat_tu', 'may_moc', 'nhan_cong']; // nhóm có thể vừa có HĐ vừa có chi phí mua lẻ
 const TP_NGAN = { thau_phu: 'Thầu phụ', vat_tu: 'Vật tư', may_moc: 'MMTB', nhan_cong: 'Nhân công' };
 const tpTen = (c) => (TPN()[c?.nhom || 'thau_phu'] || 'Thầu phụ').toLowerCase();
