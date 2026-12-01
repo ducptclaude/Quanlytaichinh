@@ -31,8 +31,10 @@
           <button data-tab="projects" role="menuitem">Dự án</button>
           <button data-tab="revenue" role="menuitem">Doanh thu</button>
           <button data-tab="cost" role="menuitem">Chi phí</button>
+          <button data-tab="goitp" role="menuitem" data-role="admin editor qs lanh_dao bks">Gói &amp; Thầu phụ</button>
         </div>
       </div>
+      <button data-tab="thongbao" data-role="admin lanh_dao bks" title="Cảnh báo vượt gói + chi phí đang chờ duyệt"><span>Thông báo</span><span id="tb-dem" class="dy-dem" hidden></span></button>
       <div class="tab-grp" data-role="admin bks it" data-grp="qt">
         <button type="button" class="tab-grp-btn" data-grp-toggle aria-expanded="false" aria-haspopup="true">Quản trị <span class="caret">▾</span></button>
         <div class="tab-menu" role="menu">
@@ -80,7 +82,7 @@
   <main>
     <!-- Thanh chuyển nhanh trong nhóm Nhập liệu: 1 chạm giữa Dự án / Doanh thu / Chi phí -->
     <div id="subnav" class="subnav no-print" hidden>
-      <button data-tab="projects">Dự án</button><button data-tab="revenue">Doanh thu</button><button data-tab="cost">Chi phí</button>
+      <button data-tab="projects">Dự án</button><button data-tab="revenue">Doanh thu</button><button data-tab="cost">Chi phí</button><button data-tab="goitp" data-role="admin editor qs lanh_dao bks">Gói &amp; Thầu phụ</button>
     </div>
     <!-- ================= DỰ ÁN ================= -->
     <section id="tab-projects" class="tab-panel">
@@ -362,6 +364,27 @@
         <hr>
         <h2>Trạng thái kỹ thuật</h2>
         <div id="sys-tech" class="muted small"></div>
+      </div>
+    </section>
+
+    <!-- ================= GÓI & THẦU PHỤ (V01.01.12.26 – public/phan-viec.js) ================= -->
+    <section id="tab-goitp" class="tab-panel" hidden>
+      <div class="card">
+        <div class="toolbar">
+          <h2>GÓI &amp; THẦU PHỤ</h2>
+          <div class="seg" id="pv-nhom" role="group" aria-label="Nhóm"></div>
+          <select id="pv-project" class="project-select" aria-label="Chọn công trình"></select>
+        </div>
+        <div id="pv-info" class="muted small"></div>
+      </div>
+      <div id="pv-body"></div>
+    </section>
+
+    <!-- ================= THÔNG BÁO (Quản trị, Lãnh đạo, Ban Kiểm soát) ================= -->
+    <section id="tab-thongbao" class="tab-panel" hidden>
+      <div class="card">
+        <div class="dy-head"><h2>Thông báo</h2><span class="muted small">Cảnh báo gói vượt dự trù (khu Gói &amp; Thầu phụ) và các khoản chi phí đang chờ duyệt.</span></div>
+        <div id="tb-body"></div>
       </div>
     </section>
 
@@ -711,6 +734,7 @@
   <div id="d-tip" class="chart-tip" hidden></div>
   <script src="/common.js"></script>
   <script src="/app.js"></script>
+  <script src="/phan-viec.js"></script>
   <script src="/report.js"></script>
   <script src="/map.js"></script>
   <script src="/dash-tong.js"></script>

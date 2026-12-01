@@ -2,6 +2,16 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V01.01.12.26 – Khu "Gói & Thầu phụ" (phần việc) + trang "Thông báo" (đợt 1, người dùng duyệt mẫu ①–⑥, chọn phương án B)
+- Menu mới Nhập liệu › **Gói & Thầu phụ** (tệp riêng `public/phan-viec.js`, `lib/phan-viec.js`; bảng riêng `phan_viec`, `phan_viec_ls`, `pv_bat`, `thong_bao`, `thong_bao_doc` – chỉ thêm).
+  Chọn nhóm Thầu phụ / Vật tư / Máy móc / Nhân công (đối tác: Thầu phụ / Nhà cung cấp / Đơn vị cho thuê / Tổ đội). Mỗi gói chia **phần việc**: Chưa có · Dự kiến · Đã ký HĐ (nối HĐ đầu vào cùng nhóm).
+- **Công tắc theo dự án** (mặc định tắt; dự án chưa bật nhập như cũ). Phần việc KHÔNG đổi tổng chi phí; xoá = ẩn, giữ lịch sử; lịch sử từng phần việc / cả gói.
+- **Tổng phần việc vượt gói → tự tăng gói** qua đường ghi sẵn có: TĐ1 đang lập = sửa số gói TĐ1; TĐ1 đã trình/duyệt = thêm đợt điều chỉnh TĐ2 gắn gói.
+  QS → hồ sơ **chờ duyệt** (sửa tiếp thì hồ sơ cũ tự huỷ, giữ số mới nhất); Quản trị → ghi ngay. Gói đóng / TĐ2 khoá / dự án khoá số → không tăng, chỉ cảnh báo.
+- Tab **Thông báo** (Quản trị, Lãnh đạo, BKS; số trên tab): cảnh báo vượt gói (đã đọc theo từng người) + **chi phí đang chờ duyệt** (BKS xem, không duyệt).
+- Kiểm tra: bài mới `scripts/kiem-tra-them/phan-viec.js` 37 ĐẠT · tester 4.638 ĐẠT · kiem-tra-goi 246 ĐẠT · máy tính + iPhone không tràn (điện thoại: bảng thành thẻ).
+- Đợt 2 (chưa làm): Thay thầu phụ (chưa ký / đã ký – thanh lý), Tách phần việc, đối chiếu TĐ1 ↔ TĐ2 theo phần việc.
+
 ## V01.30.11.26 – Chặn xem mã / công cụ lập trình / sao chép cho mọi vai trừ Quản trị
 - public/bao-ve.js: chongSaoChep bật cho mọi tài khoản trừ Quản trị (trước: chỉ Chỉ xem / khách). Chặn chuột phải, bôi đen, sao chép / cắt, kéo, Ctrl+S / U, F12, Ctrl+Shift+I / J / C / K; console im lặng. Ô nhập vẫn gõ / dán / sao chép. Ctrl+P (in) chỉ chặn vai Chỉ xem / khách.
 - Dò công cụ lập trình: đổi từ đoán độ hẹp cửa sổ (dễ che nhầm khi mở thanh bên Edge) sang điểm dừng (debugger) – mở công cụ thì trang dừng + che nội dung.

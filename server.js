@@ -597,6 +597,8 @@ async function ghiYeuCau(hs, approver) {
   const b = await r.json().catch(() => ({}));
   return r.ok ? { ok: true, id: Number(b?.id) || null } : { ok: false, loi: (b.errors || ['Lỗi ' + r.status]).join('; ') };
 }
+// V01.01.12.26: gửi 1 lệnh ghi nội bộ dưới tên người dùng (qua đủ các bước khoá như nhập tay; không qua hàng chờ duyệt) – dùng cho tự tăng gói
+async function goiNoiBo(y, uid) { return ghiYeuCau({ yeu_cau: y, nguoi_nhap_id: uid }, { id: uid }); }
 // Hồ sơ tự động cho thao tác KHÔNG phải chờ (Quản trị / Lãnh đạo tự nhập, thông tin dự án…) – để có lịch sử. Không tạo khi đang ghi lúc duyệt.
 const KHONG_DUYET = new Set(['Tài khoản', 'Cài đặt', 'Liên hệ', 'Mục tiêu năm', 'Dữ liệu mẫu', 'Cá nhân', 'Ảnh công trình']);
 audit.onGhi(({ req, hanh_dong, doi_tuong, kind, ban_ghi_id, du_an, noi_dung }) => {
@@ -1987,6 +1989,8 @@ api.delete('/tp-thanh-toan/:id', canTien, wrap(async (req, res) => {
   res.status(204).end();
 }));
 
+// V01.01.12.26: khu Gói & Thầu phụ + Thông báo (mô-đun riêng lib/phan-viec.js)
+const phanViec = require('./lib/phan-viec')(api, { store, auth, QUYEN, wrap, bad, parseId, audit, laDuyet, goiNoiBo, dyBao, daKhoaSo });
 app.use('/api', api);
 app.use('/api', (_req, res) => bad(res, 'Không tìm thấy API', 404));
 
@@ -2046,6 +2050,7 @@ app.listen(PORT, '0.0.0.0', () => console.log(`Server chạy tại cổng ${PORT
     dbState.attempts++;
     try {
       await store.init();
+      await phanViec.init(); // bảng riêng khu Gói & Thầu phụ, Thông báo (chỉ THÊM)
       const n = await store.migrateHdCodes();
       if (n) console.log(`Đã tách Loại/Số mã cho ${n} dòng HĐ/PL cũ`);
       const m = await store.migrateQtToHead();

@@ -81,7 +81,7 @@ Người dùng là quản lý dự án xây dựng / tài chính / Ban Kiểm so
 - Đối chiếu tổng: `node scripts/tester.js http://127.0.0.1:3002 admin <mk>` (~4.518 điểm, phải 0 LỖI) · gói / HĐ / khoá: `node scripts/kiem-tra-goi.js …` (246).
 - Chạy 1 bài riêng: `BKS_PASS=<mk> BKS_PC=<passcode 8 số> node scripts/kiem-tra-them/<tên>.js [url]` (Playwright; in `KẾT QUẢ: n ĐẠT, m LỖI`).
   Tên bài nói lên phạm vi: `luong`, `du-tru-chung`, `chi-tiet-khoan`, `mot-bang`, `chi-theo-khoan`, `cp-khac`, `cpk-thanh-toan`, `goi-td2`, `hd-hang-muc`,
-  `td23`, `tdk`, `duyet`, `khoa-du-an`, `mo-khoa-1-lan`, `sau-viec`, `chan-xem-ma`, `doi-chieu-cp` (máy chủ = thẻ tổng = Báo cáo mục IV), `do-toan-bo` (dò mọi trang / hộp, máy tính + điện thoại).
+  `td23`, `tdk`, `duyet`, `phan-viec` (khu Gói & Thầu phụ, tự tăng gói, Thông báo), `khoa-du-an`, `mo-khoa-1-lan`, `sau-viec`, `chan-xem-ma`, `doi-chieu-cp` (máy chủ = thẻ tổng = Báo cáo mục IV), `do-toan-bo` (dò mọi trang / hộp, máy tính + điện thoại).
 - Giới hạn 120 lệnh ghi/phút → **khởi động lại máy chủ + seed lại giữa các bài**; không chạy song song nhiều bài trên cùng 1 máy chủ.
 - `node_modules` có thể chưa cài trong phiên: cài (`npm i`) hoặc trỏ tạm; **không** đưa `node_modules` lên GitHub.
 
