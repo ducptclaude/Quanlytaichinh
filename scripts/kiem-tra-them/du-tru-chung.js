@@ -2,7 +2,7 @@
 // Tình huống người dùng: TĐ1 "DT-CP · Lương" 50 (chưa xác định) -> TĐ2 xác định "Lương tháng 10" 50 => 50 (không phải 100); + tháng 11 45 => 95
 // Chạy: BKS_PASS=... node scripts/kiem-tra-them/du-tru-chung.js [url]
 const { chromium } = require('playwright');
-const B = process.argv[2] || 'http://127.0.0.1:3002';
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002');
 let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; console.log('  LỖI:', t, x); } };
 (async () => {
   const br = await chromium.launch(); const p = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage();

@@ -1,4 +1,4 @@
-const { chromium, devices } = require('playwright'); const B = 'http://127.0.0.1:3002', SP = process.argv[2];
+const { chromium, devices } = require('playwright'); const B = (process.env.BKS_URL || 'http://127.0.0.1:3002'), SP = process.argv[2];
 (async () => { const br = await chromium.launch();
  for (const [n, o] of [['pc', { viewport: { width: 1366, height: 900 } }], ['ip13', devices['iPhone 13']]]) {
   const p = await (await br.newContext(o)).newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));

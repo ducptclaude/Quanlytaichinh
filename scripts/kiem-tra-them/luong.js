@@ -3,7 +3,7 @@
 //  Mong đợi nhóm Lương: TĐ1 75 · TĐ2 120 · TĐ3 170 (50 + 45 + 45 đã trả + thưởng chốt 30). Kèm: gợi ý tên tháng kế tiếp, Lịch sử, Gộp vào gói.
 // Chạy: BKS_PASS=... node scripts/kiem-tra-them/luong.js [url]
 const { chromium } = require('playwright');
-const B = process.argv[2] || 'http://127.0.0.1:3002';
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002');
 let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; console.log('  LỖI:', t, x); } };
 (async () => {
   const br = await chromium.launch(); const p = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage();

@@ -1,5 +1,5 @@
 // Kiểm tra khoá số dự án (còn lại = 0): danh sách, chặn ghi, mở khoá Passcode, khoá lại
-const B = 'http://127.0.0.1:3002'; let ck = '';
+const B = (process.env.BKS_URL || 'http://127.0.0.1:3002'); let ck = '';
 const H = () => ({ 'Content-Type': 'application/json', 'X-Requested-With': 'fetch', Origin: B, Cookie: ck });
 const call = async (m, u, b) => { const r = await fetch(B + u, { method: m, headers: H(), body: b ? JSON.stringify(b) : undefined, redirect: 'manual' }); const sc = r.headers.getSetCookie(); if (sc.length) ck = sc.map((c) => c.split(';')[0]).join('; '); let j = null; try { j = await r.json(); } catch {} return { s: r.status, j }; };
 (async () => {

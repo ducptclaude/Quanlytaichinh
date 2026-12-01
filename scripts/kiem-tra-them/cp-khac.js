@@ -2,7 +2,7 @@
 //  TĐ1: TĐ2 = TĐ1 (± điều chỉnh), TĐ3 = TĐ2 (quyết toán / chốt) · TĐ2: TĐ1 = 0 · TĐ3: TĐ1 = TĐ2 = 0. Số so trên máy chủ (cp_nhom, trước VAT) và hộp chi tiết.
 // Chạy: BKS_PASS=... node scripts/kiem-tra-them/cp-khac.js [url]
 const { chromium } = require('playwright');
-const B = process.argv[2] || 'http://127.0.0.1:3002';
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002');
 let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; console.log('  LỖI:', t, x); } };
 (async () => {
   const br = await chromium.launch(); const p = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage();

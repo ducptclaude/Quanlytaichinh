@@ -1,6 +1,6 @@
 // Chạy: BKS_PASS=... node scripts/kiem-tra-them/do-toan-bo.js (máy chủ thử ở cổng 3002, có dữ liệu mẫu)
 // Dò toàn bộ giao diện sau khi gỡ mã thừa: mọi tab × TĐ, chế độ Báo cáo / Dashboard, các hộp, trợ lý, xuất file – ghi lỗi trang, NaN / undefined lọt ra
-const { chromium, devices } = require('playwright'); const B = 'http://127.0.0.1:3002';
+const { chromium, devices } = require('playwright'); const B = (process.env.BKS_URL || 'http://127.0.0.1:3002');
 (async () => { const br = await chromium.launch(); const kq = [];
  for (const [n, o] of [['pc', { viewport: { width: 1366, height: 900 }, acceptDownloads: true }], ['ip13', { ...devices['iPhone 13'], acceptDownloads: true }]]) {
   const p = await (await br.newContext(o)).newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('dialog', (d) => d.accept());

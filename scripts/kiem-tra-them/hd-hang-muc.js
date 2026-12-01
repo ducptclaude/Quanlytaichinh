@@ -1,7 +1,7 @@
 // V07.28.11.26 – Nút "HĐ ›" ở từng dòng con (Vật tư chính / Vật tư phụ) mở thẳng gói / HĐ của hạng mục đó; dòng cha Vật tư không còn nút
 // Chạy: BKS_PASS=... node scripts/kiem-tra-them/hd-hang-muc.js [url] [thư mục ảnh]
 const { chromium } = require('playwright');
-const B = process.argv[2] || 'http://127.0.0.1:3002', SP = process.argv[3];
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002'), SP = process.argv[3];
 let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; console.log('  LỖI:', t, x); } };
 (async () => {
   const br = await chromium.launch(); const p = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage();

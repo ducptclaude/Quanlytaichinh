@@ -1,4 +1,4 @@
-const { chromium } = require('playwright'); const B = 'http://127.0.0.1:3002';
+const { chromium } = require('playwright'); const B = (process.env.BKS_URL || 'http://127.0.0.1:3002');
 (async () => { const br = await chromium.launch();
   const p = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(B + '/login'); await p.fill('[name=username]', 'admin'); await p.fill('[name=password]', process.env.BKS_PASS);

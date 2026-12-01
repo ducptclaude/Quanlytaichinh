@@ -1,5 +1,5 @@
 // Đợt A: mỗi HĐ / PL có 3 TĐ độc lập
-const B = 'http://127.0.0.1:3002'; let ck = ''; const H = () => ({ 'Content-Type': 'application/json', 'X-Requested-With': 'fetch', Origin: B, Cookie: ck });
+const B = (process.env.BKS_URL || 'http://127.0.0.1:3002'); let ck = ''; const H = () => ({ 'Content-Type': 'application/json', 'X-Requested-With': 'fetch', Origin: B, Cookie: ck });
 const J = async (u, m = 'GET', b) => { const r = await fetch(B + u, { method: m, headers: H(), body: b && JSON.stringify(b) }); const t = await r.text(); if (r.status >= 300) console.log('!!', m, u, r.status, t.slice(0, 200)); try { return JSON.parse(t); } catch { return t; } };
 let ok = 0, bad = 0; const chk = (t, a, e) => { const d = JSON.stringify(a) === JSON.stringify(e); d ? ok++ : bad++; console.log((d ? '  ĐẠT ' : '  LỖI ') + t + ' = ' + JSON.stringify(a) + (d ? '' : ' (kỳ vọng ' + JSON.stringify(e) + ')')); };
 const tr = (x) => Math.round(x / 1e6);

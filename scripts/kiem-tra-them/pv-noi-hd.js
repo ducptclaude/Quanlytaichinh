@@ -4,7 +4,7 @@
 //  C. Phần việc đã ký HĐ: giá trị theo HĐ (HĐ + PL), sửa tay không đổi được
 // Chạy: BKS_PASS=... node scripts/kiem-tra-them/pv-noi-hd.js [url] [thư mục ảnh]
 const { chromium, devices } = require('playwright');
-const B = process.argv[2] || 'http://127.0.0.1:3002', SP = process.argv[3];
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002'), SP = process.argv[3];
 let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; console.log('  LỖI:', t, JSON.stringify(x).slice(0, 300)); } };
 (async () => {
   const br = await chromium.launch(); const p = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage();

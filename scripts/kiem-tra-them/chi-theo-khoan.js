@@ -3,7 +3,7 @@
 //  -> TĐ1 = 50, TĐ2 = 95 (không bị trừ mất 48), TĐ3 = 93 (T10 đã chi -> thực chi 48; T11 chưa chi -> TĐ2 45); thẻ tổng trang Chi phí = máy chủ
 // Chạy: BKS_PASS=... node scripts/kiem-tra-them/chi-theo-khoan.js [url]
 const { chromium } = require('playwright');
-const B = process.argv[2] || 'http://127.0.0.1:3002';
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002');
 let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; console.log('  LỖI:', t, x); } };
 (async () => {
   const br = await chromium.launch(); const p = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage();

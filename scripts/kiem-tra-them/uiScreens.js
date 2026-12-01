@@ -1,5 +1,5 @@
 // Kiểm tra giao diện trên nhiều loại màn hình: mức phóng, độ rộng nội dung, cỡ chữ thực, tràn ngang, lỗi trang
-const { chromium, devices } = require('playwright'); const B = 'http://127.0.0.1:3002', SP = process.argv[2];
+const { chromium, devices } = require('playwright'); const B = (process.env.BKS_URL || 'http://127.0.0.1:3002'), SP = process.argv[2];
 const SCR = [
   ['24in-1920x1080', { viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 }],
   ['27in-2560x1440', { viewport: { width: 2560, height: 1440 }, deviceScaleFactor: 1 }],

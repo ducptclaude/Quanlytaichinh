@@ -2,7 +2,7 @@
 // Tình huống người dùng: gói Thầu phụ 165 (trước VAT), đã ký HĐ 150 -> TĐ2 = 165, "chưa ký HĐ 15" · ± Gói 160 -> TĐ2 = 160, "chưa ký HĐ 10"
 // Chạy: BKS_PASS=... node scripts/kiem-tra-them/goi-td2.js [url] [thư mục ảnh]
 const { chromium } = require('playwright');
-const B = process.argv[2] || 'http://127.0.0.1:3002', SP = process.argv[3];
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002'), SP = process.argv[3];
 let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; console.log('  LỖI:', t, x); } };
 (async () => {
   const br = await chromium.launch(); const p = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage();

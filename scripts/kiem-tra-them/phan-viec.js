@@ -2,7 +2,7 @@
 //  Chạy: BKS_PASS=<mk> [BKS_USER=admin] node scripts/kiem-tra-them/phan-viec.js [url]
 //  Phần việc không đổi tổng chi phí; vượt gói -> tự tăng (QS: chờ duyệt, thay hồ sơ cũ; Quản trị: ghi ngay); TĐ1 đã duyệt -> đợt điều chỉnh TĐ2;
 //  thông báo cho Quản trị / Lãnh đạo / BKS (QS không xem); quyền; lịch sử; xoá = ẩn.
-const B = process.argv[2] || 'http://127.0.0.1:3002';
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002');
 const mk = () => { let ck = ''; const H = () => ({ 'Content-Type': 'application/json', 'X-Requested-With': 'fetch', Origin: B, Cookie: ck });
   const J = async (u, m = 'GET', b) => { const r = await fetch(B + u, { method: m, headers: H(), body: b && JSON.stringify(b) }); const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = t; } return { s: r.status, j }; };
   const login = async (u, p) => { const r = await fetch(B + '/api/auth/login', { method: 'POST', headers: H(), body: JSON.stringify({ username: u, password: p }) }); ck = r.headers.getSetCookie().map((c) => c.split(';')[0]).join('; '); return r.status; };

@@ -1,7 +1,7 @@
 // V13.01.12.26 – Hộp HĐ đầu vào tách 2 thẻ: ① Giá trị HĐ / PL · ② Thanh toán (chuyển thẻ giữ số đang nhập dở)
 // Chạy: BKS_PASS=... node scripts/kiem-tra-them/hd-2the.js [url] [thư mục ảnh]
 const { chromium, devices } = require('playwright');
-const B = process.argv[2] || 'http://127.0.0.1:3002', SP = process.argv[3];
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002'), SP = process.argv[3];
 let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; console.log('  LỖI:', t, JSON.stringify(x).slice(0, 300)); } };
 (async () => {
   const br = await chromium.launch(); const errs = [];

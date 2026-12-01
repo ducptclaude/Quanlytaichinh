@@ -1,7 +1,7 @@
 // V01.30.11.26 – Chặn xem mã / công cụ lập trình / sao chép: mọi vai TRỪ Quản trị; ô nhập vẫn sao chép được; nhân viên vẫn in được (Ctrl+P)
 // Chạy: BKS_PASS=... node scripts/kiem-tra-them/chan-xem-ma.js [url]
 const { chromium } = require('playwright');
-const B = process.argv[2] || 'http://127.0.0.1:3002';
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002');
 let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; console.log('  LỖI:', t, x); } };
 const vao = async (br, u, pw) => { const p = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(B + '/login'); await p.fill('[name=username]', u); await p.fill('[name=password]', pw);
