@@ -1,5 +1,7 @@
 /* Từ điển Tiếng Việt → English (thuật ngữ ngành xây dựng). Tự sinh – sửa câu dịch tại đây. {} = chỗ số liệu. */
 window.BKS_EN = {
+"— không chọn —": "— none —",
+"Phần việc vượt gói": "Work items exceed package",
 "exact": {
 "Gói & Thầu phụ": "Packages & Subcontractors",
 "Gói &amp; Thầu phụ": "Packages & Subcontractors",

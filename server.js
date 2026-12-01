@@ -1882,7 +1882,11 @@ api.post('/du-an/:id/thau-phu', canHd, wrap(async (req, res) => {
   if (t.data.hd_cdt_id) { const e = await checkHeadRef(t.data.hd_cdt_id, id); if (e) return bad(res, 'HĐ chủ đầu tư: ' + e); }
   if (t.data.goi_id) { const e = await checkGoi(t.data.goi_id, id); if (e) return bad(res, e);
     if (!t.data.hd_cdt_id) t.data.hd_cdt_id = (await store.getDuTru(t.data.goi_id))?.hd_cdt_id || null; } // chưa chọn HĐ CĐT -> theo gói
-  res.status(201).json(await store.createTp(id, t.data, l.data, req.user.id));
+  const pvId = parseId(req.body?.pv_id); // V06.01.12.26: HĐ ký cho 1 phần việc (khu Gói & Thầu phụ)
+  if (pvId) { const e = await phanViec.kiemNoiHd(pvId, id, t.data.goi_id || null); if (e) return bad(res, e); }
+  const tao = await store.createTp(id, t.data, l.data, req.user.id);
+  if (pvId && tao?.id) await phanViec.noiHd(req, pvId, tao.id);
+  res.status(201).json(tao);
 }));
 
 // Gợi ý khi nhập HĐ đầu vào: nhà thầu đã có + hạng mục từng thi công (gộp theo tên, không phân biệt hoa thường)

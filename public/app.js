@@ -1562,9 +1562,14 @@ $('#c-project').addEventListener('change', (e) => {
   loadCost().catch((err) => alert(err.message));
 });
 
+let pvCost = []; // V06.01.12.26: phần việc của dự án đang xem
+const pvCuaGoi = (gid) => pvCost.filter((x) => x.goi_id === gid);
+const PV_TT = { chua: 'Chưa có', du_kien: 'Dự kiến', da_ky: 'Đã ký HĐ' };
 async function loadCost() {
   if (!costAll) try { localStorage.setItem('revProject', revProjectId); } catch {}
   costData = await api(costAll ? '/api/chi-phi-tong' : `/api/du-an/${revProjectId}/chi-phi`);
+  // V06.01.12.26: phần việc (khu Gói & Thầu phụ) – hiện dưới gói ở bảng HĐ đầu vào, chọn khi + HĐ cho gói
+  pvCost = costAll ? [] : await fetch(`/api/phan-viec?du_an=${revProjectId}`, { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).then((d) => d?.pv || []).catch(() => []);
   daKhoaBar(costAll ? null : revProjectId, 'c-project-info');
   const p = costData.du_an;
   $('#c-project-info').innerHTML = costAll
@@ -1749,8 +1754,25 @@ function updateCostPreview() {
   note.className = 'calc-note vat-note' + (vat || noVat ? '' : ' warn');
 }
 
+// V06.01.12.26: ô "Phần việc" – hiện khi tạo HĐ gắn gói có phần việc chưa ký HĐ; chọn thì tự điền đối tác, giá trị, hạng mục
+function napPvChon() {
+  const e = cForm?.elements, w = $('#c-pv-wrap'); if (!e?.pv || !w) return;
+  const gid = Number(e.goi?.value) || 0, ds = !$('#c-goi-wrap').hidden && gid && costTpMode() ? pvCuaGoi(gid).filter((x) => !(x.trang_thai === 'da_ky' && x.hd_id)) : [];
+  const cu = e.pv.value;
+  e.pv.innerHTML = '<option value="">— không chọn —</option>' + ds.map((x) => `<option value="${x.id}">${esc(x.ten)}${x.doi_tac ? ' · ' + esc(x.doi_tac) : ''}${x.gia_tri === null || x.gia_tri === undefined ? '' : ' · ' + money(x.gia_tri)}</option>`).join('');
+  e.pv.value = ds.some((x) => String(x.id) === cu) ? cu : '';
+  w.hidden = !ds.length;
+}
 function initCostForm() {
   cForm.dataset.ready = '1';
+  cForm.addEventListener('change', (ev) => {
+    if (ev.target.name !== 'pv') return napPvChon();
+    const x = pvCost.find((y) => y.id === Number(ev.target.value)); if (!x) return;
+    const e = cForm.elements;
+    if (x.doi_tac) { e.doi_tac.value = x.doi_tac; }
+    if (x.gia_tri !== null && x.gia_tri !== undefined) e.gia_tri.value = money(x.gia_tri);
+    if (e.hang_muc && !e.hang_muc.value.trim()) e.hang_muc.value = x.ten;
+  });
   // Nhóm Thầu phụ (tạo HĐ thầu phụ) thuộc quyền QS; các nhóm chi phí còn lại thuộc quyền Kế toán
   const duocNhap = (code) => (code === 'thau_phu' ? can('hd') : HDV.includes(code) ? can('tien') || can('hd') : can('tien'));
   cForm.elements.nhom.innerHTML = KHOI().map((k) => {
@@ -1783,6 +1805,7 @@ if (cForm?.elements.hang_muc) {
   e0.hang_muc.addEventListener('input', (ev) => { if (ev.isTrusted) delete e0.hang_muc.dataset.auto; }); // tự gõ -> không tự điền đè
 }
 function resetCostForm(nhom, sub) {
+  setTimeout(napPvChon, 0);
   const keepNhom = nhom || cForm.elements.nhom.value;
   const keepSub = sub || cForm.elements.nhom_con.value;
   cForm.reset();
@@ -1832,6 +1855,7 @@ async function saveCost() {
       const so = e.so_tp.value.trim(), nhom = e.nhom.value;
       await api(`/api/du-an/${revProjectId}/thau-phu`, { method: 'POST', body: JSON.stringify({
         nhom, so_ma: so, doi_tac: e.doi_tac.value, hang_muc: e.hang_muc?.value || '', ghi_chu: e.ghi_chu.value, hd_cdt_id: e.hd_cdt.value, ...goi,
+        ...(goi.goi_id && e.pv?.value && !$('#c-pv-wrap').hidden ? { pv_id: Number(e.pv.value) } : {}),
         hd: { ngay, gia_tri: parseMoney(e.gia_tri.value), vat: e.vat.value, td: Number(e.td?.value) || 1, ...(psK > 1 && !goi.goi_id ? { td_ps: psK } : {}) }, // ký ở TĐ1 / TĐ2 (HĐ ký thêm) / TĐ3 · phát sinh tại TĐ
       }) });
       costOpen.add(nhom); moKhoiCua(nhom);
@@ -3245,7 +3269,7 @@ function renderTpCard() {
   // HĐ nằm dưới gói: TĐ1 của HĐ = giá trị ký (gói giữ tạm tính); ± ở TĐ2 = so giá trị ký
   const hdGoiRow = (c) => { const cur = tpTdSv(c, kTd), prev = kTd === 2 ? kySv(c) : tpTdSv(c, kTd - 1);
     return `<tr class="tv-child tp-r-hd tp-r-in" data-tpid="${c.id}"><td class="num muted"></td>
-      <td class="tp-hd"><div class="tp-l1"><span class="muted tp-arr">↳</span>${daTag(c)}${soMa(c)}${plTag(c)}${stTd3(c)}</div><div class="tp-m-dt">${esc(c.doi_tac)}</div></td>
+      <td class="tp-hd"><div class="tp-l1"><span class="muted tp-arr">↳</span>${daTag(c)}${soMa(c)}${plTag(c)}${stTd3(c)}${pvCost.filter((x) => x.hd_id === c.id).map((x) => ` <span class="tp-pv-tag" title="Phần việc ở khu Gói &amp; Thầu phụ – giá trị phần việc lấy theo HĐ này">${esc(x.ten)}</span>`).join('')}</div><div class="tp-m-dt">${esc(c.doi_tac)}</div></td>
       <td class="c-dt tp-dt">${esc(c.doi_tac)}</td>
       ${so3(cur, prev, '', kTd === 2 ? `<span class="tp-ky" title="Giá trị ký của HĐ (TĐ1 của gói là giá trị tạm tính)">ký</span> ${mtr(prev)}` : null)}
       ${tt2(c.da_tt, c.con_lai)}${actHd(c)}</tr>`; };
@@ -3270,7 +3294,22 @@ function renderTpCard() {
       ${qtNhom ? `<td class="num muted c-prev">${mtr(goiSv(r, 2))}</td><td class="num muted" title="Nhóm đã quyết toán – TĐ3 theo số quyết toán của nhóm">theo QT nhóm</td><td class="num muted">—</td>` : so3(goiSv(r, kTd), kTd > 1 ? goiSv(r, kTd - 1) : 0)}
       ${r.la_cp ? tt2(leGoi(r.id), goiSv(r, kTd) - leGoi(r.id)) : hd.length ? tt2(sumOf(hd, 'da_tt'), sumOf(hd, 'con_lai')) : ttNone}
       <td class="row-actions tp-act">${r.la_cp ? `<button class="sm" data-cpkopen="${r.id}" title="Sửa giá trị, điều chỉnh TĐ2, quyết toán / chốt TĐ3, ghi chi, xoá">Chi tiết</button>` : ''}${edit && kTd === 2 && !coQt && r.tinh_trang !== 'dong' && !r.la_cp ? `<button class="sm primary" data-goihd="${r.id}" title="Thêm HĐ thật cho gói này (nhiều nhà thầu: thêm nhiều HĐ; HĐ thay giá trị tạm tính của gói)">+ HĐ</button><button class="sm" data-goidc="${r.id}" title="Điều chỉnh số dự trù TĐ2 của riêng gói này (gõ số mới)">± Gói</button>` : ''}${edit && kTd === 2 && !coQt && !r.la_cp ? `<button class="sm" data-goidong="${r.id}" data-tt="${r.tinh_trang === 'dong' ? '' : 'dong'}" title="${r.tinh_trang === 'dong' ? 'Tính lại gói vào TĐ2' : 'Không ký thêm: TĐ2 = HĐ đã ký + mua lẻ (chưa có HĐ thì = 0) · TĐ1 giữ nguyên'}">${r.tinh_trang === 'dong' ? 'Mở lại' : 'Đóng gói'}</button>` : ''}</td></tr>` +
-      (mo ? hd.map(hdGoiRow).join('') : '');
+      (mo ? hd.map(hdGoiRow).join('') : '') + pvRows(r, coQt);
+  };
+  // V06.01.12.26: phần việc chưa ký HĐ của gói (khu Gói & Thầu phụ) + còn lại chưa giao – chỉ để xem; + HĐ: tạo HĐ cho phần việc
+  const pvRows = (r, coQt) => {
+    const ds = r.la_cp ? [] : pvCuaGoi(r.id); if (!ds.length) return '';
+    const vat = 1 + (Number(r.vat) || 0) / 100, sv = (x) => Math.round((Number(x.gia_tri) || 0) * vat);
+    const coHd = edit && kTd === 2 && !coQt && r.tinh_trang !== 'dong';
+    const G = goiSv(r, kTd), giao = ds.reduce((a, x) => a + sv(x), 0), con = G - giao;
+    const dong = ds.filter((x) => !(x.trang_thai === 'da_ky' && x.hd_id)).map((x) => `<tr class="tv-child tp-r-pv"><td class="num muted"></td>
+      <td class="tp-hd"><div class="tp-l1"><span class="muted tp-arr">·</span><span class="tp-pv-ten">${esc(x.ten)}</span> <span class="pv-st ${{ chua: 'pv-s0', du_kien: 'pv-s1', da_ky: 'pv-s2' }[x.trang_thai] || ''}">${PV_TT[x.trang_thai] || ''}</span></div><div class="tp-m-dt">${esc(x.doi_tac || '')}</div></td>
+      <td class="c-dt tp-dt">${x.doi_tac ? esc(x.doi_tac) : '<span class="muted">—</span>'}</td>
+      <td class="num muted c-prev"></td><td class="num muted" title="Phần việc (khu Gói &amp; Thầu phụ) · trước VAT ${x.gia_tri === null || x.gia_tri === undefined ? 'chưa có giá' : money(x.gia_tri)}">${x.gia_tri === null || x.gia_tri === undefined ? 'chưa có giá' : mtr(sv(x))}</td><td class="num muted small">${G && x.gia_tri ? Math.round((sv(x) / G) * 100) + '%' : ''}</td>
+      <td class="num muted">—</td><td class="num muted">—</td>
+      <td class="row-actions tp-act">${coHd ? `<button class="sm" data-pvhd="${x.id}" data-goi="${r.id}" title="Tạo HĐ cho phần việc này: tự điền đối tác, giá trị; lưu xong phần việc chuyển Đã ký HĐ">+ HĐ</button>` : ''}</td></tr>`).join('');
+    return dong + `<tr class="tv-child tp-r-pv tp-r-pvcon"><td class="num muted"></td><td class="tp-hd"><div class="tp-l1"><span class="muted tp-arr">·</span><i>${con < 0 ? 'Phần việc vượt gói' : 'Còn lại chưa giao'}</i></div></td><td class="c-dt tp-dt"></td>
+      <td class="num muted c-prev"></td><td class="num muted ${con < 0 ? 'neg' : ''}"><i>${mtr(Math.abs(con))}</i></td><td class="num muted small">${G ? Math.round((Math.abs(con) / G) * 100) + '%' : ''}</td><td class="num muted"></td><td class="num muted"></td><td class="row-actions tp-act"></td></tr>`;
   };
   // Số liệu 1 loại (nhóm) trong 1 HĐ CĐT: gói + đợt điều chỉnh nhóm + HĐ ngoài gói
   const loaiData = (b, code) => {
@@ -3403,6 +3442,7 @@ function onTpTableClick(e) {
   if (gn) return openDtr(gn, tdDangChon() > 1 && can('hd') && !costAll); // TĐ2 / TĐ3: mở sẵn dòng đợt điều chỉnh / quyết toán · hộp gói / dự trù của nhóm: sửa gói (TĐ1), điều chỉnh nhóm (TĐ2), quyết toán nhóm (TĐ3)
   const gh = e.target.dataset.goihd;
   if (gh) return taoHdChoGoi(Number(gh));
+  if (e.target.dataset.pvhd) return taoHdChoGoi(Number(e.target.dataset.goi), Number(e.target.dataset.pvhd));
   const gdc = e.target.dataset.goidc;
   if (gdc) { // V20.27.11.26: ± Gói – gõ số dự trù TĐ2 mới của riêng gói; phần chênh ghi thành đợt điều chỉnh của gói
     const r = (costData.du_tru || []).find((x) => x.id === Number(gdc)); if (!r) return;
@@ -5027,7 +5067,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Gói chi phí (TĐ2): nút "+ HĐ" -> đóng hộp chi tiết, điền sẵn form Thêm chi phí: nhóm của gói, Hình thức = Hợp đồng, Gói = gói này, HĐ CĐT của gói
-function taoHdChoGoi(goiId) {
+function taoHdChoGoi(goiId, pvId = 0) {
   const g = (costData?.du_tru || []).find((r) => r.id === goiId); if (!g || !cForm) return;
   $('#tpn-dlg')?.open && $('#tpn-dlg').close();
   // V08.26.11.26: form thêm HĐ nằm ở ① Chi thật – đang ở ② Bảng DT-CP thì chuyển sang ① để form hiện ra (trước đây form bị ẩn -> như bị đá ra)
@@ -5038,6 +5078,7 @@ function taoHdChoGoi(goiId) {
   if (e.hinh_thuc) { e.hinh_thuc.value = 'hd'; e.hinh_thuc.dispatchEvent(new Event('change', { bubbles: true })); setCostMode(); setCostMode(); }
   if (e.goi && [...e.goi.options].some((o) => o.value === String(goiId))) { e.goi.value = String(goiId); e.goi.dispatchEvent(new Event('change', { bubbles: true })); }
   if (e.hd_cdt && g.hd_cdt_id) e.hd_cdt.value = String(g.hd_cdt_id);
-  showMsg($('#c-msg'), `Tạo HĐ cho gói "${g.noi_dung || ''}": nhập Số HĐ, nhà cung cấp, giá trị ký rồi bấm Thêm`);
+  if (pvId && e.pv && [...e.pv.options].some((o) => o.value === String(pvId))) { e.pv.value = String(pvId); e.pv.dispatchEvent(new Event('change', { bubbles: true })); }
+  showMsg($('#c-msg'), `Tạo HĐ cho gói "${g.noi_dung || ''}": ${e.pv && !$('#c-pv-wrap').hidden ? 'chọn Phần việc (tự điền đối tác, giá trị), ' : ''}nhập Số HĐ, nhà cung cấp, giá trị ký rồi bấm Thêm`);
   setTimeout(() => e.so_tp?.focus({ preventScroll: true }), 150);
 }

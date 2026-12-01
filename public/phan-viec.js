@@ -55,7 +55,7 @@ function pvVe() {
       <td class="pv-ten c-ten">${esc(x.ten)}${x.ghi_chu ? `<div class="muted small">${esc(x.ghi_chu)}</div>` : ''}</td>
       <td class="c-dt">${x.doi_tac ? esc(x.doi_tac) : '<span class="muted">— chưa có —</span>'}${x.trang_thai === 'da_ky' ? `<div class="small ${x.hd_id ? 'muted' : 'pv-warn'}">${x.hd_id ? 'HĐ ' + esc(hdTen(x.hd_id)) : 'chưa nối HĐ đầu vào'}</div>` : ''}</td>
       <td class="c-tt"><span class="pv-st ${pvTT[x.trang_thai]}">${esc(D.trang_thai[x.trang_thai])}</span>${x.trang_thai !== 'chua' && (x.gia_tri === null || x.gia_tri === undefined) ? ' <span class="muted small">chưa có giá</span>' : ''}</td>
-      <td class="num c-gt">${pvTien(x.gia_tri)}</td><td class="num muted c-pt">${G && x.gia_tri ? Math.round((x.gia_tri / G) * 100) + '%' : ''}</td>
+      <td class="num c-gt">${pvTien(x.gia_tri)}${x.theo_hd ? '<div class="small muted" title="Phần việc đã ký HĐ – giá trị lấy theo HĐ đầu vào (HĐ + PL)">theo HĐ</div>' : ''}</td><td class="num muted c-pt">${G && x.gia_tri ? Math.round((x.gia_tri / G) * 100) + '%' : ''}</td>
       <td class="row-actions c-act">${D.sua ? `<button type="button" class="sm" data-pvsua="${x.id}">Sửa</button>` : ''}<button type="button" class="sm" data-pvls="${x.id}">Lịch sử</button>${D.sua ? `<button type="button" class="sm danger" data-pvxoa="${x.id}" title="Xoá (vẫn giữ lịch sử)">Xoá</button>` : ''}</td></tr>`).join('');
     return `<tbody class="pv-goi">
       <tr class="pv-g"><td colspan="3"><b>${esc(g.ten)}</b> <span class="muted small">(gói${g.tinh_trang === 'dong' ? ' · đã đóng' : ''}${td1Khoa && g.dc ? ` · TĐ1 ${pvTien(g.td1)} + điều chỉnh ${pvTien(g.dc)}` : ''})</span></td>
@@ -105,13 +105,15 @@ function pvMoForm(goiId, pvId) {
     const raw = parseMoney(f.gia_tri.value), v = raw === '' || raw === '-' ? 0 : Number(raw);
     const khac = D.pv.filter((y) => y.goi_id === g.id && y.id !== x?.id).reduce((a, y) => a + (Number(y.gia_tri) || 0), 0), S = khac + (Number.isFinite(v) ? v : 0);
     const hd = tt === 'da_ky' && f.hd_id.value ? D.hd.find((h) => h.id === Number(f.hd_id.value)) : null;
+    // V06.01.12.26: đã ký + nối HĐ -> giá trị theo HĐ (HĐ + PL), không nhập lại
+    f.gia_tri.readOnly = Boolean(hd); f.gia_tri.title = hd ? 'Theo HĐ đầu vào (HĐ + PL) – đổi giá trị ở Chi phí › HĐ đầu vào' : '';
     $('#pv-xem', dlg).innerHTML = `Gói ${pvTien(G)} · các phần việc khác ${pvTien(khac)} · phần việc này ${pvTien(v)} → tổng <b>${pvTien(S)}</b>`
       + (S > G ? `<div class="pv-warn">⚠ Vượt gói +${pvTien(S - G)} → lưu xong gói sẽ <b>tự tăng</b>${can('duyet') ? '' : ' (chờ Quản trị / Lãnh đạo duyệt)'} và báo BKS, Lãnh đạo, Quản trị.</div>` : `<div class="muted">Còn lại chưa giao: ${pvTien(G - S)}</div>`)
       + (hd && hd.goi_id !== g.id ? '<div class="pv-warn">HĐ này chưa gắn vào gói này – vào Chi phí › HĐ đầu vào gắn gói để không tính trùng.</div>' : '')
-      + (hd && v && hd.gia_tri !== v ? `<div class="muted">Giá trị HĐ (HĐ + PL): ${pvTien(hd.gia_tri)}</div>` : '');
+      + (hd ? `<div class="muted">Giá trị theo HĐ ${esc(hd.so_ma)} (HĐ + PL): ${pvTien(hd.gia_tri)}</div>` : '');
   };
   f.addEventListener('input', cap); f.addEventListener('change', (e) => {
-    if (e.target.name === 'hd_id' && e.target.value && !f.gia_tri.value.trim()) { const h = D.hd.find((y) => y.id === Number(e.target.value)); if (h) f.gia_tri.value = money(h.gia_tri); }
+    if (['hd_id', 'trang_thai'].includes(e.target.name) && f.trang_thai.value === 'da_ky' && f.hd_id.value) { const h = D.hd.find((y) => y.id === Number(f.hd_id.value)); if (h) { f.gia_tri.value = money(h.gia_tri); if (h.doi_tac && !f.doi_tac.value.trim()) f.doi_tac.value = h.doi_tac; } }
     cap();
   });
   cap();

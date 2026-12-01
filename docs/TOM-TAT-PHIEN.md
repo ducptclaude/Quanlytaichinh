@@ -2,6 +2,12 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V06.01.12.26 – Nối 2 chiều khu Gói & Thầu phụ ↔ Chi phí › HĐ đầu vào (người dùng duyệt A + B + C)
+- **A.** Bảng HĐ đầu vào (hộp nhóm): dưới mỗi gói hiện phần việc chưa ký HĐ (tên, trạng thái, đối tác, giá trị sau VAT theo VAT gói, % gói) + dòng "Còn lại chưa giao" (âm = "Phần việc vượt gói"). HĐ đã nối phần việc mang nhãn tên phần việc.
+- **B.** Nút **+ HĐ** ở dòng phần việc, hoặc ô mới **Phần việc** trong form tạo HĐ gắn gói (TĐ2): tự điền đối tác, giá trị, hạng mục. Lưu xong phần việc tự **Đã ký HĐ**, nối HĐ, ghi lịch sử "Chốt / ký HĐ" (`pv_id` gửi kèm POST thau-phu; chặn phần việc đã nối HĐ khác / không thuộc gói; QS chờ duyệt thì nối khi duyệt).
+- **C.** Phần việc đã ký + nối HĐ: giá trị = HĐ + PL (máy chủ tự lấy, sửa tay không đổi; ô giá trị khoá, ghi "theo HĐ"); kiểm vượt gói dùng giá trị này.
+- Không đổi công thức tổng chi phí. Kiểm tra: bài mới `pv-noi-hd` 17 ĐẠT · tester 4.518 · kiem-tra-goi 246 · phan-viec 37 · doi-chieu-cp 73 khớp · hd-hang-muc 5.
+
 ## V05.01.12.26 – Reset đúng dự án DA-05 (mã trên web là "DA-05", không phải DEMO-05)
 - Lệnh reset 1 lần đổi sang mã `DA-05` (dấu `reset_da05_01122026`), vẫn sao lưu toàn bộ trước khi xoá ("Trước khi reset số DA-05"). Cùng phạm vi xoá như V04.
 - Lưu ý: V04 tìm "DEMO-05" – nếu web có dự án DEMO-05 thì nó đã bị reset (có bản sao lưu "Trước khi reset số DEMO-05").
