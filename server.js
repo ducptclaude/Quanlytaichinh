@@ -813,6 +813,19 @@ async function taoSaoLuu(ly_do) {
   console.log(`[SAO LƯU] ${ly_do}: ${(buf.length / 1024).toFixed(0)} KB trong ${Date.now() - t0} ms`);
   return r;
 }
+// V04.01.12.26: người dùng yêu cầu reset số Doanh thu – Chi phí của dự án mẫu DEMO-05 (giữ dự án) – chạy đúng 1 lần, sao lưu toàn bộ trước khi xoá
+async function resetDemo05() {
+  const KEY = 'reset_demo05_01122026';
+  try {
+    if ((await store.getSettings())[KEY]) return;
+    const da = (await store.listProjects()).find((d) => String(d.ma_du_an).trim().toUpperCase() === 'DEMO-05');
+    if (!da) return console.log('[RESET DEMO-05] không tìm thấy dự án DEMO-05 – bỏ qua');
+    await taoSaoLuu('Trước khi reset số DEMO-05');
+    const n = await store.resetProjectData(da.id);
+    await store.saveSettings({ [KEY]: new Date().toISOString() });
+    console.log('[RESET DEMO-05] đã xoá:', JSON.stringify(n));
+  } catch (e) { console.error('[RESET DEMO-05] lỗi, chưa xoá gì:', e.message); }
+}
 let saoLuuNgay = '';
 function henSaoLuu() {
   setInterval(() => {
@@ -2059,6 +2072,7 @@ app.listen(PORT, '0.0.0.0', () => console.log(`Server chạy tại cổng ${PORT
       if (t) console.log(`Đã gắn HĐ cho ${t} dòng tiền về cũ`);
       await migrateTpHdCdt();
       await napMoKhoa();
+      await resetDemo05();
       dbState.ready = true;
       dbState.error = null;
       audit.startPrune();

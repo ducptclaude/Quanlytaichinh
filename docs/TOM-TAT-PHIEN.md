@@ -2,6 +2,11 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V04.01.12.26 – Reset số Doanh thu – Chi phí dự án mẫu DEMO-05 (giữ dự án)
+- Người dùng yêu cầu reset DEMO-05 để nhập lại. Lệnh chạy **1 lần** khi máy chủ khởi động (dấu `reset_demo05_01122026` trong cài đặt), **sao lưu toàn bộ trước khi xoá** (Cài đặt › Sao lưu: "Trước khi reset số DEMO-05").
+- Xoá: HĐ CĐT / phụ lục / nghiệm thu / tiền về, dự trù, HĐ đầu vào (+ phụ lục, thanh toán), lần chi, điều chỉnh, phần việc, thông báo, hồ sơ chờ duyệt, ngày TĐ; trạng thái TĐ1–3 về "đang lập"; % / tiền gián tiếp – tài chính, DT-CP dự kiến về trống. Giữ mã, tên, CĐT, địa điểm, ảnh.
+- Kiểm tra trên PostgreSQL thử: DEMO-05 về 0, DEMO-04 / 06 nguyên vẹn, khởi động lại không chạy lần 2, trang Doanh thu / Chi phí / Báo cáo DEMO-05 không lỗi.
+
 ## V03.01.12.26 – Thông báo thành nút chuông (V02 + chuyển chuông vào giữa nút VND và nút sáng / tối)
 - Bỏ mục "Thông báo" trên thanh menu; thay bằng **nút chuông** giữa nút VND và nút sáng / tối (góc phải trên), số chưa đọc hiện ở góc chuông. Vẫn chỉ Quản trị, Lãnh đạo, BKS thấy.
 - Kiểm tra: bấm chuông mở đúng trang Thông báo, nút sáng lên; máy tính + iPhone không tràn, 0 lỗi trang.
