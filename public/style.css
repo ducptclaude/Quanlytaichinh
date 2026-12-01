@@ -4105,3 +4105,11 @@ dialog.pv-dlg { width: min(760px, calc(100vw - 24px)); }
 .tp-act .sm { white-space: nowrap; }
 .tp-r-pv-dong td { opacity: .55; }
 .tp-r-pv-dong td.row-actions { opacity: 1; }
+/* V13.01.12.26: hộp HĐ đầu vào – 2 thẻ ① Giá trị HĐ / PL · ② Thanh toán */
+.tp-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 14px 0 4px; padding: 4px; border-radius: 12px; background: var(--bg-soft, rgba(100,116,139,.08)); border: 1px solid var(--border); }
+.tp-tabs button { flex: 1 1 200px; min-height: 36px; padding: 6px 12px; border-radius: 9px; border: 0; background: transparent; font-weight: 700; font-size: 13.5px; color: var(--muted); cursor: pointer; box-shadow: none; }
+.tp-tabs button.on { background: var(--card); color: var(--fg-navy, #1e3a8a); box-shadow: 0 1px 3px rgba(15,23,42,.12); }
+.tp-tabs button .muted { font-weight: 500; }
+.tp-kpi-go { cursor: pointer; }
+.tp-kpi-go:hover { outline: 2px solid color-mix(in srgb, var(--fg-navy, #1e3a8a) 25%, transparent); }
+.tv-tools.tp-del { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 10px; }

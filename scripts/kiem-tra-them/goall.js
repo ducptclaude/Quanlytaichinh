@@ -23,7 +23,7 @@ const { chromium } = require('playwright'); const B = 'http://127.0.0.1:3002';
   await p.evaluate(() => showTab('revenue')); await p.waitForTimeout(1800); await thu('Doanh thu');
   await p.evaluate(() => showTab('cost')); await p.waitForTimeout(1800); await thu('Chi phí');
   await p.evaluate(() => openTp(costData.thau_phu.find((c) => c.so_ma === 'T1').id)); await p.waitForTimeout(500);
-  await p.click('#tp-dlg [data-addpay="dot"]'); await p.waitForTimeout(300); await thu('Hộp HĐ đầu vào'); await p.evaluate(() => closeTp());
+  await p.click('#tp-dlg .tp-tabs [data-tptab="tt"]'); await p.click('#tp-dlg [data-addpay="dot"]'); await p.waitForTimeout(300); await thu('Hộp HĐ đầu vào'); await p.evaluate(() => closeTp());
   await p.evaluate(() => showTab('revenue')); await p.waitForTimeout(1500);
   await p.evaluate(() => openDc('dt', revData.items.find((r) => r.so_hieu === 'HĐ B').id)); await p.waitForTimeout(400); await thu('Hộp đợt điều chỉnh'); await p.evaluate(() => $('#dc-dlg').close());
   await p.evaluate(() => showTab('cost')); await p.waitForTimeout(1500);

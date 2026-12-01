@@ -3556,7 +3556,15 @@ let tpSeq = 0;
 const TT_LABEL = { tam_ung: 'Tạm ứng', dot: 'TT Đợt', quyet_toan: 'QT Đợt' };
 const tpMoKhoa = new Set(); // HĐ đầu vào đang mở khóa tạm (đã nhập Passcode) – khóa lại khi đóng bảng chi tiết
 
+let tpTab = 'gt';
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('#tp-dlg [data-tptab]'); if (!t) return;
+  tpTab = t.dataset.tptab; const dlg = $('#tp-dlg');
+  $$('.tp-tabs [data-tptab]', dlg).forEach((b) => b.classList.toggle('on', b.dataset.tptab === tpTab));
+  $$('.tp-pane', dlg).forEach((x) => { x.hidden = x.dataset.pane !== tpTab; });
+}); // V13.01.12.26: hộp HĐ đầu vào tách 2 thẻ – ① Giá trị HĐ / PL · ② Thanh toán
 function openTp(id) {
+  tpTab = 'gt';
   if (!costData.thau_phu.some((c) => c.id === id)) return;
   tpDlgId = id;
   tpDrafts = { lines: [], pays: [], cps: [] };
@@ -3671,12 +3679,13 @@ function renderTpDlg() {
       <div class="actions"><button class="primary sm" data-save hidden>Lưu thông tin</button></div>
     </div>` : `<p class="muted">${esc(TPN()[c.nhom || 'thau_phu'])} · ${TP_DT[c.nhom || 'thau_phu']}: <b>${esc(c.doi_tac || '—')}</b> · Thuộc HĐ CĐT: <b>${esc(hdCdtName(c.hd_cdt_id) || 'chưa gắn')}</b>${c.ghi_chu ? ' · ' + esc(c.ghi_chu) : ''}</p>`}
     <div class="kpis tp-kpis">
-      <div class="kpi"><div class="label">Tổng giá trị HĐ</div><div class="value">${dvm(c.hd_sau_vat)}</div><div class="sub">HĐ + ${c.so_pl} PL, sau VAT</div></div>
-      <div class="kpi"><div class="label">Tổng giá trị HT/QT</div><div class="value">${dvm(c.qt_sau_vat)}</div><div class="sub">${c.da_qt ? 'Theo giá trị HT/QT đã nhập' : 'Chưa QT = theo giá trị HĐ/PL'}</div></div>
-      <div class="kpi"><div class="label">Giá trị thanh toán</div><div class="value">${dvm(c.da_tt)}</div><div class="sub">${c.pays.length} lần</div></div>
-      <div class="kpi"><div class="label">Giá trị còn lại</div><div class="value ${c.con_lai < 0 ? 'neg' : ''}">${dvm(c.con_lai)}</div><div class="sub">= HT/QT − Thanh toán</div></div>
+      <div class="kpi tp-kpi-go" data-tptab="gt" title="Xem giá trị HĐ / PL"><div class="label">Tổng giá trị HĐ</div><div class="value">${dvm(c.hd_sau_vat)}</div><div class="sub">HĐ + ${c.so_pl} PL, sau VAT</div></div>
+      <div class="kpi tp-kpi-go" data-tptab="gt" title="Xem giá trị HĐ / PL, quyết toán"><div class="label">Tổng giá trị HT/QT</div><div class="value">${dvm(c.qt_sau_vat)}</div><div class="sub">${c.da_qt ? 'Theo giá trị HT/QT đã nhập' : 'Chưa QT = theo giá trị HĐ/PL'}</div></div>
+      <div class="kpi tp-kpi-go" data-tptab="tt" title="Xem / nhập thanh toán"><div class="label">Giá trị thanh toán</div><div class="value">${dvm(c.da_tt)}</div><div class="sub">${c.pays.length} lần</div></div>
+      <div class="kpi tp-kpi-go" data-tptab="tt" title="Xem / nhập thanh toán"><div class="label">Giá trị còn lại</div><div class="value ${c.con_lai < 0 ? 'neg' : ''}">${dvm(c.con_lai)}</div><div class="sub">= HT/QT − Thanh toán</div></div>
     </div>
-
+    <div class="tp-tabs" role="tablist"><button type="button" role="tab" data-tptab="gt" class="${tpTab === 'gt' ? 'on' : ''}">① Giá trị HĐ / PL<span class="muted small"> · ${dvm(c.hd_sau_vat)}</span></button><button type="button" role="tab" data-tptab="tt" class="${tpTab === 'tt' ? 'on' : ''}">② Thanh toán<span class="muted small"> · ${c.pays.length} lần · còn ${dvm(c.con_lai)}</span></button></div>
+    <div class="tp-pane" data-pane="gt" ${tpTab === 'gt' ? '' : 'hidden'}>
     <h4>Giá trị HĐ / PL</h4>
     <div data-td-mode class="td-mode"></div>
     <div class="table-wrap"><table class="tp-dtl tp-hdpl td-m${tdDangChon()}">
@@ -3712,8 +3721,9 @@ function renderTpDlg() {
       <tbody>${rows || '<tr><td colspan="8" class="empty">Chưa có đợt điều chỉnh – TĐ2 = TĐ1</td></tr>'}</tbody>
       ${ds.length ? `<tfoot><tr><td colspan="4">TỔNG ĐIỀU CHỈNH</td><td class="num ${tong < 0 ? 'neg' : ''}">${tong > 0 ? '+' : ''}${dvm(tong)}</td><td></td><td class="num">${dvm(tpTdTong(c.lines)[1])}</td><td></td></tr></tfoot>` : ''}
     </table></div>`; })() : ''}
-
-    <h4 class="tp-sep">Giá trị thanh toán</h4>
+    </div>
+    <div class="tp-pane" data-pane="tt" ${tpTab === 'tt' ? '' : 'hidden'}>
+    <h4>Giá trị thanh toán</h4>
     <div class="table-wrap"><table class="tp-dtl">
       <thead><tr><th>Nội dung</th><th>Ngày</th><th class="num">Số tiền</th><th>Ghi chú</th><th></th></tr></thead>
       <tbody>${c.pays.map((p) => payRow(p, false)).join('')}${tpDrafts.pays.map((p) => payRow(p, true)).join('')}
@@ -3724,9 +3734,9 @@ function renderTpDlg() {
       ${editP ? `<button class="sm" data-addpay="tam_ung">+ Tạm ứng</button>
       <button class="sm" data-addpay="dot">+ Đợt thanh toán</button>
       <button class="sm" data-addpay="quyet_toan">+ Quyết toán</button>` : ''}
-      <span class="spacer"></span>
-      ${editL ? '<button class="danger sm" data-deltp>Xóa hợp đồng</button>' : ''}
     </div>` : locked && (canInfo || canPay) ? `<div class="tv-tools">${canPay ? '<span class="muted small">🔒 Đã quyết toán và thanh toán đủ (Còn lại = 0) nên không thêm đợt thanh toán được. Cần thêm: bấm <button type="button" class="sm" data-tpmokhoa>🔓 Mở khóa</button></span>' : ''}<span class="spacer"></span>${canInfo ? '<button class="danger sm" data-deltp>Xóa hợp đồng</button>' : ''}</div>` : ''}
+    </div>
+    ${edit && editL ? '<div class="tv-tools tp-del"><span class="spacer"></span><button class="danger sm" data-deltp>Xóa hợp đồng</button></div>' : ''}
     <div class="msg" id="tp-msg" role="alert"></div>`;
   if (edit) {
     $$('input.money', dlg).forEach(attachMoneyInput);

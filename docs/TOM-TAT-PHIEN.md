@@ -2,6 +2,10 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V13.01.12.26 – Hộp chi tiết HĐ đầu vào tách 2 thẻ: ① Giá trị HĐ / PL · ② Thanh toán
+- Dưới 4 ô tổng có thanh 2 thẻ: ① Giá trị HĐ / PL (bảng HĐ/PL, + Thêm PL, các đợt điều chỉnh TĐ2) · ② Thanh toán (bảng thanh toán, + Tạm ứng / Đợt / Quyết toán). Mở hộp mặc định thẻ ①; bấm ô "Giá trị thanh toán / còn lại" sang thẻ ②, ô "Tổng giá trị HĐ / HT-QT" về thẻ ①. Chuyển thẻ không mất số đang nhập dở. Nút "Xóa hợp đồng" để riêng dưới cùng.
+- Kiểm tra: bài mới `hd-2the` 13 ĐẠT (máy tính + iPhone, không tràn).
+
 ## V12.01.12.26 – Nút "＋ Chi tiền" đổi thành "＋ Thêm chi phí"
 - Nút ở bảng DT-CP (TĐ1, TĐ2) và tiêu đề hộp: "Thêm chi phí" / "Sửa chi phí" (hộp gồm gói dự trù TĐ1, HĐ đầu vào, mua lẻ / khoản đã chi – "Chi tiền" không đúng nghĩa). Hướng dẫn + câu dịch cập nhật.
 
