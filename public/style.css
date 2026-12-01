@@ -4102,3 +4102,4 @@ dialog.pv-dlg { width: min(760px, calc(100vw - 24px)); }
 .tp-r-pvcon td { background: transparent; }
 .tp-pv-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; color: #8a5a00; background: #fff4d6; border: 1px solid #f1d58f; }
 :root[data-theme="dark"] .tp-pv-tag { color: #f5d27a; background: rgba(245,210,122,.12); border-color: rgba(245,210,122,.35); }
+.tp-act .sm { white-space: nowrap; }

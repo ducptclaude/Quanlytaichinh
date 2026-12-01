@@ -124,7 +124,7 @@ function pvMoForm(goiId, pvId) {
     const b = { du_an_id: PV.du_an, goi_id: g.id, ten: f.ten.value, trang_thai: f.trang_thai.value, doi_tac: f.doi_tac.value, gia_tri: raw === '' ? null : raw, hd_id: f.hd_id.value || null, ghi_chu: f.ghi_chu.value };
     try {
       const r = await api(x ? `/api/phan-viec/${x.id}` : '/api/phan-viec', { method: x ? 'PUT' : 'POST', body: JSON.stringify(b) });
-      dlg.close(); await pvTai();
+      dlg.close(); await pvXong();
       if (r?.vuot) pvBao(r.vuot);
       tbDem();
     } catch (err) { alert(err.message); }
@@ -146,8 +146,14 @@ async function pvLichSu(q, tieuDe) {
   dlg.showModal();
 }
 
+// V07.01.12.26: khu Gói & Thầu phụ gộp vào Chi phí › HĐ đầu vào – bấm trong hộp HĐ đầu vào thì làm trên dự án đang xem ở Chi phí, xong vẽ lại bảng
+PV.cp = false;
+async function pvXong() { if (PV.cp) { await loadCost(); } else await pvTai(); }
 document.addEventListener('click', async (e) => {
-  const t = e.target.closest('[data-pvnhom],[data-pvbat],[data-pvthem],[data-pvsua],[data-pvxoa],[data-pvls],[data-pvlsg]'); if (!t || !PV.d) return;
+  const t = e.target.closest('[data-pvnhom],[data-pvbat],[data-pvthem],[data-pvsua],[data-pvxoa],[data-pvls],[data-pvlsg]'); if (!t) return;
+  PV.cp = Boolean(t.closest('#tpn-dlg'));
+  if (PV.cp) { try { PV.du_an = revProjectId; PV.d = await api(`/api/phan-viec?du_an=${revProjectId}`); } catch (err) { return alert(err.message); } }
+  if (!PV.d) return;
   try {
     if (t.dataset.pvnhom) { PV.nhom = t.dataset.pvnhom; try { localStorage.setItem('pv_nhom', PV.nhom); } catch {} return pvVe(); }
     if (t.dataset.pvbat) {
@@ -160,7 +166,7 @@ document.addEventListener('click', async (e) => {
     if (t.dataset.pvxoa) {
       const x = PV.d.pv.find((y) => y.id === Number(t.dataset.pvxoa));
       if (!x || !confirm(`Xoá phần việc "${x.ten}"? Lịch sử vẫn được giữ.`)) return;
-      await api(`/api/phan-viec/${x.id}`, { method: 'DELETE' }); return pvTai();
+      await api(`/api/phan-viec/${x.id}`, { method: 'DELETE' }); return pvXong();
     }
     if (t.dataset.pvls) { const x = PV.d.pv.find((y) => y.id === Number(t.dataset.pvls)); return pvLichSu('pv=' + t.dataset.pvls, 'Phần việc "' + (x?.ten || '') + '"'); }
     if (t.dataset.pvlsg) { const g = PV.d.goi.find((y) => y.id === Number(t.dataset.pvlsg)); return pvLichSu('goi=' + t.dataset.pvlsg, 'Gói "' + (g?.ten || '') + '" – mọi phần việc'); }

@@ -2,6 +2,11 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V07.01.12.26 – Gộp khu "Gói & Thầu phụ" vào Chi phí › HĐ › (bỏ mục menu riêng)
+- Bỏ mục "Gói & Thầu phụ" ở menu Nhập liệu và thanh chuyển nhanh. Phần việc làm ngay trong hộp **HĐ ›** của dòng nhóm: dòng gói có **+ Phần việc**; dòng phần việc có + HĐ (TĐ2), Sửa, Lịch sử, Xoá; dòng "Còn lại chưa giao" có Lịch sử gói; nhãn phần việc trên HĐ bấm để sửa. Lưu xong hộp vẽ lại tại chỗ.
+- Bỏ công tắc bật / tắt theo dự án (máy chủ không chặn "chưa bật" nữa). Hướng dẫn thêm quy tắc "Gói → Phần việc → HĐ".
+- Kiểm tra: pv-noi-hd 21 ĐẠT (thêm / sửa / lịch sử trong hộp, menu không còn mục riêng) · phan-viec 37 ĐẠT.
+
 ## V06.01.12.26 – Nối 2 chiều khu Gói & Thầu phụ ↔ Chi phí › HĐ đầu vào (người dùng duyệt A + B + C)
 - **A.** Bảng HĐ đầu vào (hộp nhóm): dưới mỗi gói hiện phần việc chưa ký HĐ (tên, trạng thái, đối tác, giá trị sau VAT theo VAT gói, % gói) + dòng "Còn lại chưa giao" (âm = "Phần việc vượt gói"). HĐ đã nối phần việc mang nhãn tên phần việc.
 - **B.** Nút **+ HĐ** ở dòng phần việc, hoặc ô mới **Phần việc** trong form tạo HĐ gắn gói (TĐ2): tự điền đối tác, giá trị, hạng mục. Lưu xong phần việc tự **Đã ký HĐ**, nối HĐ, ghi lịch sử "Chốt / ký HĐ" (`pv_id` gửi kèm POST thau-phu; chặn phần việc đã nối HĐ khác / không thuộc gói; QS chờ duyệt thì nối khi duyệt).

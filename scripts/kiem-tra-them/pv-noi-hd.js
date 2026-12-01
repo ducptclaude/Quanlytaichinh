@@ -69,6 +69,21 @@ let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; 
   t = await p.evaluate(() => ({ pv: [...document.querySelectorAll('#tpn-dlg tr.tp-r-pv')].map((r) => r.innerText.replace(/\s+/g, ' ').trim()), tag: [...document.querySelectorAll('#tpn-dlg .tp-pv-tag')].map((s) => s.innerText) }));
   chk('A: sau ký – còn Ván khuôn + còn lại, HĐ-CT01 mang nhãn Cốt thép', t.pv.length === 2 && !t.pv.some((r) => /Cốt thép/.test(r)) && t.tag.includes('Cốt thép'), t);
   if (SP) await (await p.$('#tpn-dlg')).screenshot({ path: `${SP}/pv-a2.png` });
+  // V07.01.12.26: khu Gói & Thầu phụ gộp vào hộp HĐ › – thêm / sửa phần việc ngay trong hộp, không còn mục menu riêng
+  chk('menu không còn mục Gói & Thầu phụ', !(await p.$('[data-tab="goitp"]')));
+  await p.click(`#tpn-dlg [data-pvthem="${g2}"]`); await p.waitForTimeout(600);
+  await p.fill('#pv-f [name=ten]', 'Sơn bả'); await p.selectOption('#pv-f [name=trang_thai]', 'du_kien'); await p.fill('#pv-f [name=doi_tac]', 'DEF'); await p.fill('#pv-f [name=gia_tri]', '10tr');
+  await p.click('#pv-f button[type=submit]'); await p.waitForTimeout(2000);
+  t = await p.evaluate(() => ({ mo: Boolean(document.querySelector('#tpn-dlg[open]')), pv: [...document.querySelectorAll('#tpn-dlg tr.tp-r-pv')].map((r) => r.innerText.replace(/\s+/g, ' ').trim()) }));
+  chk('+ Phần việc trong hộp HĐ ›: thêm Sơn bả · DEF, hộp vẽ lại tại chỗ', t.mo && t.pv.some((r) => /Sơn bả/.test(r) && /DEF/.test(r)) && t.pv.some((r) => /Còn lại chưa giao/.test(r) && /\b30(\.000\.000)?\b/.test(r)), t);
+  const sb = (await X(`/api/phan-viec?du_an=${id}`)).j.pv.find((y) => y.ten === 'Sơn bả');
+  await p.click(`#tpn-dlg [data-pvsua="${sb.id}"]`); await p.waitForTimeout(600);
+  await p.fill('#pv-f [name=gia_tri]', '12tr'); await p.click('#pv-f button[type=submit]'); await p.waitForTimeout(2000);
+  chk('Sửa phần việc trong hộp HĐ ›', (await X(`/api/phan-viec?du_an=${id}`)).j.pv.find((y) => y.id === sb.id).gia_tri === 12000000);
+  await p.click(`#tpn-dlg [data-pvls="${sb.id}"]`); await p.waitForTimeout(800);
+  chk('Lịch sử phần việc mở được', /Thêm/.test(await p.evaluate(() => document.querySelector('#pv-dlg[open]')?.innerText || '')));
+  await p.evaluate(() => document.querySelector('#pv-dlg')?.close());
+  if (SP) await (await p.$('#tpn-dlg')).screenshot({ path: `${SP}/pv-gop.png` });
   chk('tràn ngang máy tính', !(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
   // điện thoại
   const m = await (await br.newContext(devices['iPhone 13'])).newPage(); m.on('pageerror', (e) => errs.push(e.message));

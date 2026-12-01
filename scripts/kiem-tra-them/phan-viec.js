@@ -26,7 +26,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const pv = (b) => ({ du_an_id: pid, goi_id: g, ...b });
 
   // 1. Công tắc
-  chk('chưa bật -> không thêm được (400)', (await Q.J('/api/phan-viec', 'POST', pv({ ten: 'X', trang_thai: 'chua' }))).s === 400);
+  chk('V07.01.12.26: không cần bật – thiếu tên vẫn báo lỗi (400)', (await Q.J('/api/phan-viec', 'POST', pv({ ten: '', trang_thai: 'chua' }))).s === 400);
   chk('Kế toán không bật được (403)', (await T.J('/api/phan-viec/bat', 'PUT', { du_an_id: pid, bat: true })).s === 403);
   chk('QS bật khu cho dự án', (await Q.J('/api/phan-viec/bat', 'PUT', { du_an_id: pid, bat: true })).j.bat === true);
   const m0 = await moc();
