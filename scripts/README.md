@@ -88,6 +88,7 @@ Cột "Kiểu": API = chỉ gọi API (không cần Playwright) · UI = Playwrig
 | `phan-viec.js` | API | Phần việc của gói, tự tăng gói, Thông báo |
 | `pv-noi-hd.js` | UI | Phần việc ↔ HĐ đầu vào (gộp trong hộp HĐ ›) |
 | `pv-giam.js` | API | Gói tự giảm theo phần việc |
+| `pv-con-lai.js` | UI | "Còn lại chưa giao" của gói: HĐ điều chỉnh TĐ2, VAT theo HĐ, trừ mua lẻ |
 
 ## Quy ước khi thêm bài mới
 
