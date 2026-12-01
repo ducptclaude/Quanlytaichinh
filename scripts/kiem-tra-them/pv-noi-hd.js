@@ -102,6 +102,12 @@ let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; 
   await X(`/api/phan-viec/${vk}`, 'PUT', { ten: 'Ván khuôn', trang_thai: 'du_kien', doi_tac: 'XYZ', gia_tri: '30000000' });
   await X(`/api/du-tru/${g}`, 'PUT', { tinh_trang: '' }); await p.evaluate(() => loadCost()); await p.waitForTimeout(1200);
   chk('mở lại gói: phần việc hiện lại bình thường', await p.evaluate(() => !document.querySelector('#tpn-dlg tr.tp-r-pv-dong') && /Còn lại chưa giao/.test(document.querySelector('#tpn-dlg tbody')?.innerText || '')));
+  // V19.01.12.26: TĐ1 – phần việc đã ký HĐ vẫn hiện (nền xanh, "Đã ký HĐ" + số HĐ) để cộng khớp "còn lại chưa giao"
+  await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
+  await p.click('#tab-cost [data-tdpick="1"]'); await p.waitForTimeout(800); await mo();
+  t = await p.evaluate(() => ({ ky: [...document.querySelectorAll('#tpn-dlg tr.tp-r-pv-ky')].map((r) => r.innerText.replace(/\s+/g, ' ').trim()), pv: [...document.querySelectorAll('#tpn-dlg tr.tp-r-pv')].map((r) => r.innerText.replace(/\s+/g, ' ').trim()) }));
+  chk('TĐ1: Cốt thép đã ký hiện "Đã ký HĐ · HĐ-CT01 · 55", còn lại chưa giao 15', t.ky.length === 1 && /Cốt thép/.test(t.ky[0]) && /Đã ký HĐ/.test(t.ky[0]) && /HĐ-CT01/.test(t.ky[0]) && /\b55(\.000\.000)?\b/.test(t.ky[0]) && t.pv.some((r) => /Còn lại chưa giao/.test(r) && /\b15(\.000\.000)?\b/.test(r)), t);
+  if (SP) await (await p.$('#tpn-dlg')).screenshot({ path: `${SP}/pv-td1.png` });
   chk('tràn ngang máy tính', !(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
   // điện thoại
   const m = await (await br.newContext(devices['iPhone 13'])).newPage(); m.on('pageerror', (e) => errs.push(e.message));

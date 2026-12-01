@@ -2,6 +2,9 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V19.01.12.26 – TĐ1 (và gói thu gọn): phần việc đã ký HĐ vẫn hiện để cộng khớp
+- Hộp HĐ ›: phần việc "Đã ký HĐ" mà HĐ không hiện ngay dưới gói (TĐ1, hoặc gói đang thu gọn) nay hiện dòng riêng: nhãn xanh "✓ Đã ký HĐ" + số HĐ (bấm mở HĐ), giá trị theo HĐ → gói = đã ký + dự kiến + còn lại chưa giao. Gói mở ở TĐ2/TĐ3 vẫn hiện bằng nhãn trên dòng HĐ (không lặp). pv-noi-hd 26 ĐẠT.
+
 ## V18.01.12.26 – Sửa lỗi gợi ý khi chọn Phần việc trong form "Thêm HĐ cho gói"
 - Lỗi: tự điền giá trị nhưng ô "Giá trị (sau VAT)" không tính lại (giữ số cũ); đổi phần việc thì nhà thầu / hạng mục vẫn giữ của phần việc trước.
 - Sửa: đổi phần việc -> thay các ô do phần việc trước tự điền (ô người dùng tự gõ thì giữ), phần việc không có đối tác thì để trống; tính lại giá trị sau VAT. pv-noi-hd 25 ĐẠT.

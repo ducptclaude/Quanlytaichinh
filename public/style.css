@@ -4116,3 +4116,5 @@ dialog.pv-dlg { width: min(760px, calc(100vw - 24px)); }
 .tp-kpi-go:hover { outline: 2px solid color-mix(in srgb, var(--fg-navy, #1e3a8a) 25%, transparent); }
 .tv-tools.tp-del { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 10px; }
 .tp-pane > h4:first-child:not(.cpk-h) { display: none; } /* tên thẻ đã nói rõ, bỏ tiêu đề lặp */
+.tp-r-pv-ky td { background: color-mix(in srgb, var(--card) 90%, #22c55e); }
+.tp-r-pv-ky .tp-pv-ten { font-weight: 600; }
