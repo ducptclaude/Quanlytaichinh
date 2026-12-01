@@ -60,7 +60,7 @@ Người dùng là quản lý dự án xây dựng / tài chính / Ban Kiểm so
 - Thay đổi cấu trúc chỉ THÊM (`CREATE ... IF NOT EXISTS`, `ADD COLUMN IF NOT EXISTS`), không DROP / đổi tên cột đang dùng.
 - Ghi qua API cần header `X-Requested-With: fetch` + `Origin`; giới hạn 120 lệnh ghi/phút (quá thì bị chặn IP 10 phút) → ghi chậm.
 
-## Kỹ thuật (tóm tắt) – chi tiết xem `README.md`, `ban-giao/HUONG-DAN-BUILD.md`
+## Kỹ thuật (tóm tắt) – chi tiết xem `README.md`, `docs/ban-giao/HUONG-DAN-BUILD.md`
 - Node.js ≥ 18 + Express 4 + PostgreSQL (`pg`) + ExcelJS. Giao diện HTML/JS thuần (`views/`, `public/`).
 - `server.js` (API) · `lib/db.js` (lưu trữ) · `lib/dashboard.js`, `lib/report.js` (công thức báo cáo) · `lib/demo.js` (dữ liệu mẫu DEMO-xx)
   · `lib/security.js` (CSP, giới hạn tần suất) · `lib/audit.js` (nhật ký).

@@ -3,7 +3,7 @@
 > Dành cho Claude (tài khoản mới) đọc **trước tiên** để tiếp tục làm việc liền mạch.
 > Lập ngày **19/11/2026**, bản mã đang chạy: **V01.19.11.26** (commit `01c29ea`, lần lưu tài liệu sau đó `64b2d55`).
 > Đọc kèm: `CLAUDE.md` (quy ước bắt buộc), `docs/TOM-TAT-PHIEN.md` (nhật ký từng phiên bản, mới nhất trên cùng),
-> `docs/PHIEN-BAN-LUU.md` (các bản lưu để quay lại), `README.md`, `ban-giao/HUONG-DAN-BUILD.md`.
+> `docs/PHIEN-BAN-LUU.md` (các bản lưu để quay lại), `README.md`, `docs/ban-giao/HUONG-DAN-BUILD.md`.
 
 ---
 
