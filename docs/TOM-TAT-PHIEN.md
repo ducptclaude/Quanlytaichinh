@@ -2,6 +2,9 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V12.01.12.26 – Nút "＋ Chi tiền" đổi thành "＋ Thêm chi phí"
+- Nút ở bảng DT-CP (TĐ1, TĐ2) và tiêu đề hộp: "Thêm chi phí" / "Sửa chi phí" (hộp gồm gói dự trù TĐ1, HĐ đầu vào, mua lẻ / khoản đã chi – "Chi tiền" không đúng nghĩa). Hướng dẫn + câu dịch cập nhật.
+
 ## V11.01.12.26 – Gói đã đóng: phần việc chưa ký không tính (hiển thị) + bỏ thông báo thừa
 - Hộp HĐ › (TĐ2/TĐ3): gói đã đóng -> phần việc chưa ký hiện mờ, nhãn "Không ký (gói đóng)", giá trị gạch ngang, không cộng; dòng còn lại thay bằng "Gói đã đóng: chỉ tính HĐ đã ký + mua lẻ…" (hết báo "vượt" sai). Mở lại gói -> hiện như cũ, phần việc giữ nguyên.
 - Máy chủ: gói đã đóng không cảnh báo vượt / không tự tăng giảm. Công thức tiền không đổi (gói đóng vốn = HĐ + mua lẻ).
