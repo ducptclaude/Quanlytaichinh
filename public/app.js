@@ -3301,14 +3301,24 @@ function renderTpCard() {
     const ds = r.la_cp ? [] : pvCuaGoi(r.id); if (!ds.length) return '';
     const vat = 1 + (Number(r.vat) || 0) / 100, sv = (x) => Math.round((Number(x.gia_tri) || 0) * vat);
     const coHd = edit && kTd === 2 && !coQt && r.tinh_trang !== 'dong';
+    const goiDong = kTd > 1 && r.tinh_trang === 'dong'; // V11.01.12.26: gói đã đóng -> phần việc chưa ký không tính (chỉ HĐ đã ký + mua lẻ)
     const G = goiSv(r, kTd), giao = ds.reduce((a, x) => a + sv(x), 0), con = G - giao;
+    // phần việc chưa ký của gói đã đóng: mờ, không giá trị, không tính
+    const pvDong = (x) => `<tr class="tv-child tp-r-pv tp-r-pv-dong"><td class="num muted"></td>
+      <td class="tp-hd"><div class="tp-l1"><span class="muted tp-arr">·</span><span class="tp-pv-ten">${esc(x.ten)}</span> <span class="pv-st pv-s0" title="Gói đã đóng – không ký thêm HĐ; phần việc này không tính vào chi phí (Mở lại gói thì tính lại)">Không ký (gói đóng)</span></div><div class="tp-m-dt">${esc(x.doi_tac || '')}</div></td>
+      <td class="c-dt tp-dt">${x.doi_tac ? esc(x.doi_tac) : '<span class="muted">—</span>'}</td>
+      <td class="num muted c-prev"><s>${x.gia_tri === null || x.gia_tri === undefined ? '' : mtr(Math.round((Number(x.gia_tri) || 0) * (1 + (Number(r.vat) || 0) / 100)))}</s></td><td class="num muted" title="Không tính – gói đã đóng">—</td><td class="num muted"></td>
+      <td class="num muted">—</td><td class="num muted">—</td>
+      <td class="row-actions tp-act"><button class="sm" data-pvls="${x.id}" title="Lịch sử phần việc (không xoá được)">Lịch sử</button></td></tr>`;
     const gtPv = (x) => (x.gia_tri === null || x.gia_tri === undefined ? 'chưa có giá' : mtr(sv(x))), pcG = (x) => (G && x.gia_tri ? Math.round((sv(x) / G) * 100) + '%' : '');
-    const dong = ds.filter((x) => !(x.trang_thai === 'da_ky' && x.hd_id)).map((x) => `<tr class="tv-child tp-r-pv"><td class="num muted"></td>
+    const dong = ds.filter((x) => !(x.trang_thai === 'da_ky' && x.hd_id)).map((x) => goiDong ? pvDong(x) : `<tr class="tv-child tp-r-pv"><td class="num muted"></td>
       <td class="tp-hd"><div class="tp-l1"><span class="muted tp-arr">·</span><span class="tp-pv-ten">${esc(x.ten)}</span>${kTd > 1 && G && x.gia_tri ? ` <span class="muted small">${pcG(x)} gói</span>` : ''} <span class="pv-st ${{ chua: 'pv-s0', du_kien: 'pv-s1', da_ky: 'pv-s2' }[x.trang_thai] || ''}">${PV_TT[x.trang_thai] || ''}</span></div><div class="tp-m-dt">${esc(x.doi_tac || '')}</div></td>
       <td class="c-dt tp-dt">${x.doi_tac ? esc(x.doi_tac) : '<span class="muted">—</span>'}</td>
       <td class="num muted c-prev">${kTd > 1 ? gtPv(x) : ''}</td><td class="num muted" title="Phần việc · trước VAT ${x.gia_tri === null || x.gia_tri === undefined ? 'chưa có giá' : money(x.gia_tri)} · phần việc là 1 số chung cho TĐ1 → TĐ3">${gtPv(x)}</td><td class="num muted small">${kTd === 1 ? pcG(x) : '='}</td>
       <td class="num muted">—</td><td class="num muted">—</td>
       <td class="row-actions tp-act">${coHd ? `<button class="sm" data-pvhd="${x.id}" data-goi="${r.id}" title="Tạo HĐ cho phần việc này: tự điền đối tác, giá trị; lưu xong phần việc chuyển Đã ký HĐ">+ HĐ</button>` : ''}${edit && kTd < 3 ? `<button class="sm" data-pvsua="${x.id}" title="Sửa tên, trạng thái, đối tác, giá trị">Sửa</button>` : ''}<button class="sm" data-pvls="${x.id}" title="Lịch sử phần việc (không xoá được)">Lịch sử</button>${edit && kTd < 3 ? `<button class="sm danger" data-pvxoa="${x.id}" title="Xoá phần việc (giữ lịch sử)">Xoá</button>` : ''}</td></tr>`).join('');
+    if (goiDong) return dong + `<tr class="tv-child tp-r-pv tp-r-pvcon"><td class="num muted"></td><td class="tp-hd"><div class="tp-l1"><span class="muted tp-arr">·</span><i>Gói đã đóng: chỉ tính HĐ đã ký + mua lẻ – phần việc chưa ký không tính</i></div></td><td class="c-dt tp-dt"></td>
+      <td class="num muted c-prev"></td><td class="num muted"></td><td class="num muted"></td><td class="num muted"></td><td class="num muted"></td><td class="row-actions tp-act"><button class="sm" data-pvlsg="${r.id}" title="Lịch sử mọi phần việc của gói">Lịch sử gói</button></td></tr>`;
     return dong + `<tr class="tv-child tp-r-pv tp-r-pvcon"><td class="num muted"></td><td class="tp-hd"><div class="tp-l1"><span class="muted tp-arr">·</span><i>${con < 0 ? 'Phần việc vượt gói' : 'Còn lại chưa giao'}</i></div></td><td class="c-dt tp-dt"></td>
       <td class="num muted c-prev"></td><td class="num muted ${con < 0 ? 'neg' : ''}"><i>${mtr(Math.abs(con))}</i></td><td class="num muted small">${kTd === 1 && G ? Math.round((Math.abs(con) / G) * 100) + '%' : ''}</td><td class="num muted"></td><td class="num muted"></td><td class="row-actions tp-act"><button class="sm" data-pvlsg="${r.id}" title="Lịch sử mọi phần việc của gói">Lịch sử gói</button></td></tr>`;
   };

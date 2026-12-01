@@ -84,6 +84,16 @@ let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; 
   chk('Lịch sử phần việc mở được', /Thêm/.test(await p.evaluate(() => document.querySelector('#pv-dlg[open]')?.innerText || '')));
   await p.evaluate(() => document.querySelector('#pv-dlg')?.close());
   if (SP) await (await p.$('#tpn-dlg')).screenshot({ path: `${SP}/pv-gop.png` });
+  // V11.01.12.26: gói đã đóng -> phần việc chưa ký mờ, không tính; không báo vượt
+  await X(`/api/du-tru/${g}`, 'PUT', { tinh_trang: 'dong' });
+  const vd = (await X(`/api/phan-viec/${vk}`, 'PUT', { ten: 'Ván khuôn', trang_thai: 'du_kien', doi_tac: 'XYZ', gia_tri: '90000000' })).j;
+  await p.evaluate(() => loadCost()); await p.waitForTimeout(1500);
+  t = await p.evaluate(() => ({ dong: [...document.querySelectorAll('#tpn-dlg tr.tp-r-pv-dong')].map((r) => r.innerText.replace(/\s+/g, ' ').trim()), all: document.querySelector('#tpn-dlg tbody')?.innerText || '' }));
+  chk('gói đóng: Ván khuôn hiện "Không ký (gói đóng)", dòng "Gói đã đóng…", không báo vượt', t.dong.length === 1 && /Ván khuôn/.test(t.dong[0]) && /Không ký/.test(t.dong[0]) && /Gói đã đóng/.test(t.all) && !/vượt gói/.test(t.all) && !vd.vuot, [t.dong, vd]);
+  if (SP) await (await p.$('#tpn-dlg')).screenshot({ path: `${SP}/pv-dong.png` });
+  await X(`/api/phan-viec/${vk}`, 'PUT', { ten: 'Ván khuôn', trang_thai: 'du_kien', doi_tac: 'XYZ', gia_tri: '30000000' });
+  await X(`/api/du-tru/${g}`, 'PUT', { tinh_trang: '' }); await p.evaluate(() => loadCost()); await p.waitForTimeout(1200);
+  chk('mở lại gói: phần việc hiện lại bình thường', await p.evaluate(() => !document.querySelector('#tpn-dlg tr.tp-r-pv-dong') && /Còn lại chưa giao/.test(document.querySelector('#tpn-dlg tbody')?.innerText || '')));
   chk('tràn ngang máy tính', !(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
   // điện thoại
   const m = await (await br.newContext(devices['iPhone 13'])).newPage(); m.on('pageerror', (e) => errs.push(e.message));

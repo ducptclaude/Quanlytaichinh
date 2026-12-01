@@ -2,6 +2,12 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V11.01.12.26 – Gói đã đóng: phần việc chưa ký không tính (hiển thị) + bỏ thông báo thừa
+- Hộp HĐ › (TĐ2/TĐ3): gói đã đóng -> phần việc chưa ký hiện mờ, nhãn "Không ký (gói đóng)", giá trị gạch ngang, không cộng; dòng còn lại thay bằng "Gói đã đóng: chỉ tính HĐ đã ký + mua lẻ…" (hết báo "vượt" sai). Mở lại gói -> hiện như cũ, phần việc giữ nguyên.
+- Máy chủ: gói đã đóng không cảnh báo vượt / không tự tăng giảm. Công thức tiền không đổi (gói đóng vốn = HĐ + mua lẻ).
+- Sửa lỗi V09: thông báo "Gói giữ…" hiện cả khi lưu phần việc bình thường -> nay chỉ hiện khi gói có phần đã tự tăng mà không giảm được.
+- Kiểm tra: pv-noi-hd 23 · pv-giam 12 · phan-viec 37 · kiem-tra-goi 246.
+
 ## V10.01.12.26 – Lịch sử phần việc khi ký HĐ ghi rõ trước → sau
 - Tạo HĐ từ phần việc: lịch sử "Chốt / ký HĐ" ghi trạng thái Dự kiến → Đã ký HĐ · đối tác cũ → mới (VD TĐ1 dự kiến IPC, TĐ2 ký với TEST) · giá trị cũ → mới · số HĐ. Kiểm tra: pv-giam 12 ĐẠT.
 
