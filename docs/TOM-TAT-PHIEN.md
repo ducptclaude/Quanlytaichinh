@@ -2,8 +2,8 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
-## V02.01.12.26 – Thông báo thành nút chuông
-- Bỏ mục "Thông báo" trên thanh menu; thay bằng **nút chuông** cạnh nút VND (góc phải trên), số chưa đọc hiện ở góc chuông. Vẫn chỉ Quản trị, Lãnh đạo, BKS thấy.
+## V03.01.12.26 – Thông báo thành nút chuông (V02 + chuyển chuông vào giữa nút VND và nút sáng / tối)
+- Bỏ mục "Thông báo" trên thanh menu; thay bằng **nút chuông** giữa nút VND và nút sáng / tối (góc phải trên), số chưa đọc hiện ở góc chuông. Vẫn chỉ Quản trị, Lãnh đạo, BKS thấy.
 - Kiểm tra: bấm chuông mở đúng trang Thông báo, nút sáng lên; máy tính + iPhone không tràn, 0 lỗi trang.
 
 ## V01.01.12.26 – Khu "Gói & Thầu phụ" (phần việc) + trang "Thông báo" (đợt 1, người dùng duyệt mẫu ①–⑥, chọn phương án B)
