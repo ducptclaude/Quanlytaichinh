@@ -9,7 +9,7 @@ Muốn quay lại: nhắn **"quay về bản chot-dd.mm.yy"**, **"quay về bả
 | **quanlytaichinh19112026** | V01.19.11.26 | `01c29ea` | 19/11/2026 | Bản lưu theo yêu cầu để quay lại (rollback) – KHÔNG xóa |
 | **chot-19.11.26** | V10.19.11.26 | `7471700` | 19/11/2026 | Ghi chú nhanh gọn + đổi màu; khoá số dự án khi còn lại = 0 (mở bằng Passcode) + Ghi chú nhanh đầu báo cáo |
 | **chot-20.11.26** | V01.20.11.26 | `40f1f0a` | 20/11/2026 | Đẩy lại bản tiền tệ VND/USD/EUR (Railway chưa nhận V10 hôm 19/11) |
-| **chot-01.12.26** | V16.01.12.26 | (mới nhất) | 01/12/2026 | Phần việc gộp vào Chi phí › HĐ › (nối 2 chiều HĐ đầu vào, gói tự giảm) + Thông báo = nút chuông + reset số DA-05 |
+| **chot-01.12.26** | V17.01.12.26 | (mới nhất) | 01/12/2026 | Phần việc gộp vào Chi phí › HĐ › (nối 2 chiều HĐ đầu vào, gói tự giảm) + Thông báo = nút chuông + reset số DA-05 |
 | phien-01.12.26-14h35 | V01.01.12.26 | `ce961a9` | 01/12/2026 | Trước khi đổi Thông báo thành nút chuông |
 | phien-01.12.26-14h20 | V01.30.11.26 | `7679319` | 01/12/2026 | Đầu phiên 01/12 (trước khi làm Gói & Thầu phụ) |
 | **chot-30.11.26** | V01.30.11.26 | `678ffeb` | 30/11/2026 | Chặn xem mã / sao chép (trừ Quản trị) |

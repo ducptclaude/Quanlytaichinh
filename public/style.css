@@ -4110,8 +4110,9 @@ dialog.pv-dlg { width: min(760px, calc(100vw - 24px)); }
 .tp-tabs button { flex: 1 1 0; min-height: 38px; padding: 8px 12px; border-radius: 9px; border: 0; background: transparent; box-shadow: none; cursor: pointer;
   font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); transition: color .15s, background .15s; }
 .tp-tabs button:hover { color: var(--fg-navy); }
-.tp-tabs button.on { background: var(--card); color: var(--fg-navy); box-shadow: 0 1px 3px rgba(15,23,42,.12); }
+.tp-tabs button.on { background: linear-gradient(135deg, var(--navy, #1e3a8a), #0f766e); color: #fff; box-shadow: 0 3px 10px rgba(15,23,42,.25); }
+.tp-tabs button.on:hover { color: #fff; }
 .tp-kpi-go { cursor: pointer; }
 .tp-kpi-go:hover { outline: 2px solid color-mix(in srgb, var(--fg-navy, #1e3a8a) 25%, transparent); }
 .tv-tools.tp-del { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 10px; }
-.tp-pane > h4:first-child { display: none; } /* tên thẻ đã nói rõ, bỏ tiêu đề lặp */
+.tp-pane > h4:first-child:not(.cpk-h) { display: none; } /* tên thẻ đã nói rõ, bỏ tiêu đề lặp */

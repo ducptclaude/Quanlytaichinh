@@ -2,6 +2,11 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V17.01.12.26 – Thẻ đang chọn nổi bật + hộp CP khác cũng tách 2 thẻ
+- Thẻ đang chọn: nền xanh đậm chuyển xanh ngọc, chữ trắng, có bóng. Bộ chuyển thẻ dùng chung cho mọi hộp (THE_HOP theo id hộp).
+- Hộp CP khác (chi phí trực tiếp): 2 thẻ GIÁ TRỊ (giá trị phát sinh, điều chỉnh TĐ2, chốt TĐ3) · THANH TOÁN (bảng + ô ghi thanh toán). Mở mới = thẻ Giá trị; lưu xong giữ thẻ đang xem.
+- Kiểm tra: cpk-thanh-toan 8 · cp-khac 13 · hd-2the 13.
+
 ## V16.01.12.26 – Chữ thẻ hộp HĐ đầu vào đậm hơn (font-weight 800)
 
 ## V15.01.12.26 – Thẻ hộp HĐ đầu vào: thanh chia đôi đầy khung, chữ hoa semi-bold, bỏ số

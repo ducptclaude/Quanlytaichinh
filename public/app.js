@@ -2457,21 +2457,26 @@ function openCpk(id) {
   const o = (v) => (v === null ? '<span class="muted" title="Phát sinh sau – không tính ở TĐ này">—</span>' : dvT(v));
   const the = (lab, v, on) => `<div class="kpi ${on ? 'on' : ''}"><div class="label">${lab}</div><div class="value">${o(v)}</div></div>`;
   const moSo = edit && k === ps, moDc = edit && k === 2 && ps <= 2, moChot = edit && k === 3;
+  if (!dlg.open || dlg.dataset.cpk !== String(id)) THE_HOP['cpk-dlg'] = 'gt'; // mở mới -> thẻ Giá trị; vẽ lại sau khi lưu -> giữ thẻ
+  dlg.dataset.cpk = String(id); const th = THE_HOP['cpk-dlg'] || 'gt';
   dlg.innerHTML = `<div class="tp-dlg-head"><div><div class="muted small">CP khác · ${esc(nh)} · ${r.hd_cdt_id ? esc(hdCdtName(r.hd_cdt_id)) : 'Chưa gắn HĐ CĐT'} · phát sinh TĐ${ps} · trước VAT (VAT ${Number(r.vat) || 0}%)</div><h3>${esc((r.noi_dung || '').replace(/^CP khác · /, '') || 'CP khác')}</h3></div><button class="ghost-dark" data-close title="Đóng (Esc)">✕</button></div>
     <div class="kpis cpk-kpis">${the('TĐ1 · Ký HĐ', t[0], k === 1)}${the('TĐ2 · Điều chỉnh', t[1], k === 2)}${the(`TĐ3 · ${chot !== null ? 'Đã chốt' : 'Quyết toán'}`, t[2], k === 3)}${the('Đã chi', le, false)}</div>
+    <div class="tp-tabs" role="tablist"><button type="button" role="tab" data-tptab="gt" class="${th === 'gt' ? 'on' : ''}">Giá trị</button><button type="button" role="tab" data-tptab="tt" class="${th === 'tt' ? 'on' : ''}">Thanh toán</button></div>
+    <div class="tp-pane" data-pane="gt" ${th === 'gt' ? '' : 'hidden'}>
     <div class="table-wrap"><table class="cpk-t"><tbody>
       <tr><td><b>Giá trị phát sinh TĐ${ps}</b></td><td class="num">${moSo ? `<input id="cpk-so" class="money num" value="${money(g)}">` : dvT(g)}</td><td class="row-actions">${moSo ? '<button class="primary sm" data-cpkso>Lưu</button>' : `<span class="muted small">${edit ? `sửa ở tab TĐ${ps}` : ''}</span>`}</td></tr>
       ${dcs.map((x, i) => `<tr><td class="muted">└ Đợt ${i + 1} · ${esc(x.noi_dung || '')} · ${x.ngay ? isoToDmy(x.ngay) : ''}</td><td class="num ${Number(x.so_tien) < 0 ? 'neg' : ''}">${Number(x.so_tien) > 0 ? '+' : ''}${dvT(Number(x.so_tien) || 0)}</td><td class="row-actions">${moDc ? `<button class="danger sm" data-cpkxdc="${x.id}">Xoá</button>` : ''}</td></tr>`).join('')}
       ${moDc ? '<tr><td><input id="cpk-dcnd" maxlength="200" placeholder="Nội dung điều chỉnh TĐ2"></td><td class="num"><input id="cpk-dc" class="money num" placeholder="+ tăng / − giảm"></td><td class="row-actions"><button class="primary sm" data-cpkdc>+ Đợt</button></td></tr>' : ''}
       <tr><td><b>Quyết toán / chốt TĐ3</b> <span class="muted small">(trống = TĐ2)</span></td><td class="num">${moChot ? `<input id="cpk-chot" class="money num" value="${chot === null ? '' : money(chot)}" placeholder="= TĐ2 ${money(g + dc)}">` : chot === null ? '<span class="muted">= TĐ2</span>' : dvT(chot)}</td><td class="row-actions">${moChot ? '<button class="primary sm" data-cpkchot>Lưu</button>' : `<span class="muted small">${edit ? 'nhập ở tab TĐ3' : ''}</span>`}</td></tr>
     </tbody></table></div>
+    </div>
     ${(() => { const tt = (costData.items || []).filter((c) => c.goi_id === id).sort((a, b) => String(a.ngay || '').localeCompare(String(b.ngay || '')) || a.id - b.id), mo = can('tien') && !costAll;
       const tong = tt.reduce((a, c) => a + (Number(c.gia_tri) || 0), 0), conLai = (t[k - 1] ?? 0) - tong;
-      return `<h4 class="cpk-h">Thanh toán <span class="muted small">(trước VAT) · đã trả ${dvT(tong)} · còn lại ${dvT(conLai)}</span></h4>
+      return `<div class="tp-pane" data-pane="tt" ${th === 'tt' ? '' : 'hidden'}><h4 class="cpk-h">Thanh toán <span class="muted small">(trước VAT) · đã trả ${dvT(tong)} · còn lại ${dvT(conLai)}</span></h4>
       <div class="table-wrap"><table class="cpk-t cpk-tt"><thead><tr><th>Đợt · nội dung</th><th>Ngày</th><th class="num">Số tiền</th><th></th></tr></thead><tbody>
       ${tt.map((c, i) => `<tr><td>Đợt ${i + 1} · ${esc(c.noi_dung || '')}</td><td class="muted small">${c.ngay ? isoToDmy(c.ngay) : ''}${(Number(c.td_ps) || 1) > 1 ? ` · TĐ${c.td_ps}` : ''}</td><td class="num">${dvT(Number(c.gia_tri) || 0)}</td><td class="row-actions">${mo ? `<button class="sm" data-chisua="${c.id}" title="Sửa nội dung / ngày / số tiền">Sửa</button><button class="danger sm" data-cpkxtt="${c.id}" title="Xoá lần thanh toán ghi sai">Xoá</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Chưa thanh toán lần nào</td></tr>'}
       ${mo ? `<tr data-k="new"><td><input id="cpk-ttnd" maxlength="300" value="${esc('Thanh toán ' + ((r.noi_dung || '').replace(/^CP khác · /, '') || 'CP khác'))}" aria-label="Nội dung thanh toán"></td><td><input id="cpk-ttngay" type="date" value="${new Date().toISOString().slice(0, 10)}" max="${new Date().toISOString().slice(0, 10)}" aria-label="Ngày"></td><td class="num"><input id="cpk-ttso" class="money num" placeholder="Số tiền" aria-label="Số tiền thanh toán"></td><td class="row-actions"><button class="primary sm" data-save data-cpkttluu>+ Thanh toán</button></td></tr>` : ''}
-      </tbody></table></div>`; })()}
+      </tbody></table></div></div>`; })()}
     <div class="tv-tools">${edit ? '<button class="danger sm" data-cpkxoa>Xoá khoản</button>' : ''}<span class="msg" id="cpk-msg"></span></div>`;
   $$('input.money', dlg).forEach(attachMoneyInput);
   if (!dlg.open) dlg.showModal();
@@ -3557,11 +3562,12 @@ const TT_LABEL = { tam_ung: 'Tạm ứng', dot: 'TT Đợt', quyet_toan: 'QT Đ�
 const tpMoKhoa = new Set(); // HĐ đầu vào đang mở khóa tạm (đã nhập Passcode) – khóa lại khi đóng bảng chi tiết
 
 let tpTab = 'gt';
+const THE_HOP = {}; // V17.01.12.26: thẻ đang chọn theo từng hộp (id hộp -> 'gt' | 'tt')
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('#tp-dlg [data-tptab]'); if (!t) return;
-  tpTab = t.dataset.tptab; const dlg = $('#tp-dlg');
-  $$('.tp-tabs [data-tptab]', dlg).forEach((b) => b.classList.toggle('on', b.dataset.tptab === tpTab));
-  $$('.tp-pane', dlg).forEach((x) => { x.hidden = x.dataset.pane !== tpTab; });
+  const t = e.target.closest('dialog [data-tptab]'); if (!t) return;
+  const dlg = t.closest('dialog'), v = t.dataset.tptab; THE_HOP[dlg.id] = v; if (dlg.id === 'tp-dlg') tpTab = v;
+  $$('.tp-tabs [data-tptab]', dlg).forEach((b) => b.classList.toggle('on', b.dataset.tptab === v));
+  $$('.tp-pane', dlg).forEach((x) => { x.hidden = x.dataset.pane !== v; });
 }); // V13.01.12.26: hộp HĐ đầu vào tách 2 thẻ – ① Giá trị HĐ / PL · ② Thanh toán
 function openTp(id) {
   tpTab = 'gt';
