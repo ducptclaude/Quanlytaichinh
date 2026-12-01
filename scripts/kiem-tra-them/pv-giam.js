@@ -48,5 +48,11 @@ let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; 
   chk('TĐ1 duyệt: tự tăng +10 rồi giảm 5 -> đợt tự tăng còn +5', (await dcTu(g)) === 5000000 && r.vuot?.giam === 5000000, [await dcTu(g), r]);
   const ls = (await A.J(`/api/phan-viec/lich-su?goi=${g}`)).j;
   chk('lịch sử gói có "Giảm gói"', ls.some((x) => x.hanh_dong === 'Giảm gói'), ls.map((x) => x.hanh_dong));
+  // V10.01.12.26: ký HĐ từ phần việc – lịch sử ghi đổi đối tác / giá trị (TĐ1 dự kiến IPC, TĐ2 ký với TEST)
+  const e = await them(g2, 'Bê tông', 30000000); await sua(e.id, 'Bê tông', 30000000);
+  await A.J(`/api/phan-viec/${e.id}`, 'PUT', { ten: 'Bê tông', trang_thai: 'du_kien', doi_tac: 'IPC', gia_tri: '30000000' });
+  const tp = await A.J(`/api/du-an/${pid}/thau-phu`, 'POST', { nhom: 'thau_phu', so_ma: 'HĐTP-3', doi_tac: 'TEST', goi_id: g2, pv_id: e.id, hd: { gia_tri: '20000000', vat: 0, ngay: '2026-03-01', td: 1 } });
+  const lsE = (await A.J(`/api/phan-viec/lich-su?pv=${e.id}`)).j.find((x) => x.hanh_dong === 'Chốt / ký HĐ');
+  chk('ký HĐ: lịch sử ghi "Dự kiến → Đã ký HĐ · IPC → TEST · 30.000.000 → 20.000.000 · HĐ HĐTP-3"', tp.s === 201 && lsE && /Dự kiến → Đã ký HĐ/.test(lsE.noi_dung) && /IPC → TEST/.test(lsE.noi_dung) && /30\.000\.000 → 20\.000\.000/.test(lsE.noi_dung) && /HĐTP-3/.test(lsE.noi_dung), [tp, lsE]);
   console.log(`KẾT QUẢ: ${ok} ĐẠT, ${loi} LỖI`);
 })();

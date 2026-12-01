@@ -2,6 +2,9 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V10.01.12.26 – Lịch sử phần việc khi ký HĐ ghi rõ trước → sau
+- Tạo HĐ từ phần việc: lịch sử "Chốt / ký HĐ" ghi trạng thái Dự kiến → Đã ký HĐ · đối tác cũ → mới (VD TĐ1 dự kiến IPC, TĐ2 ký với TEST) · giá trị cũ → mới · số HĐ. Kiểm tra: pv-giam 12 ĐẠT.
+
 ## V09.01.12.26 – Gói không tự giảm được thì báo lý do
 - Lưu / xoá phần việc mà tổng < gói nhưng gói không giảm: hiện thông báo lý do (gói đóng · TĐ2 khoá · dự án khoá số · số gói TĐ1 nhập tay / tự tăng trước V08 · gói đã sửa tay · phần chênh là ± Gói tay). Người dùng báo DA-05 gói Kết cấu (tự tăng) chưa giảm – cần lý do để xử lý.
 
