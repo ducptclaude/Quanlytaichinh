@@ -5,6 +5,7 @@ window.BKS_EN = {
 "Gói &amp; Thầu phụ": "Packages & Subcontractors",
 "GÓI & THẦU PHỤ": "PACKAGES & SUBCONTRACTORS",
 "Thông báo": "Notifications",
+"Thông báo: cảnh báo vượt gói + chi phí đang chờ duyệt": "Notifications: over-budget packages + costs awaiting approval",
 "Cảnh báo": "Alerts",
 "Chi phí đang chờ duyệt": "Costs pending approval",
 "Cảnh báo gói vượt dự trù (khu Gói & Thầu phụ) và các khoản chi phí đang chờ duyệt.": "Package overrun alerts (Packages & Subcontractors) and costs pending approval.",

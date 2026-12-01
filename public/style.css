@@ -4092,3 +4092,7 @@ dialog.pv-dlg { width: min(760px, calc(100vw - 24px)); }
   .pv-table .c-pt { grid-area: pt; } .pv-table .c-tt { grid-area: tt; } .pv-table .c-act { grid-area: act; text-align: left; }
   .pv-table .row-actions button:first-child { margin-left: 0; }
 }
+/* V02.01.12.26: nút chuông Thông báo – số đếm nằm góc trên phải */
+.user-box .tb-btn { position: relative; }
+.user-box .tb-btn.active, .user-box .tb-btn[aria-current="page"] { color: var(--fg-navy); background: #fff; }
+.user-box .tb-btn .dy-dem { position: absolute; top: -5px; right: -7px; margin: 0; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; }

@@ -34,7 +34,6 @@
           <button data-tab="goitp" role="menuitem" data-role="admin editor qs lanh_dao bks">Gói &amp; Thầu phụ</button>
         </div>
       </div>
-      <button data-tab="thongbao" data-role="admin lanh_dao bks" title="Cảnh báo vượt gói + chi phí đang chờ duyệt"><span>Thông báo</span><span id="tb-dem" class="dy-dem" hidden></span></button>
       <div class="tab-grp" data-role="admin bks it" data-grp="qt">
         <button type="button" class="tab-grp-btn" data-grp-toggle aria-expanded="false" aria-haspopup="true">Quản trị <span class="caret">▾</span></button>
         <div class="tab-menu" role="menu">
@@ -55,6 +54,8 @@
           <button type="button" id="b-pptx" role="menuitem" title="Bộ slide trình chiếu báo cáo">PowerPoint</button>
         </div>
       </div>
+      <!-- V02.01.12.26: Thông báo = nút chuông cạnh nút Đơn vị -->
+      <button type="button" class="ic-btn tb-btn" data-tab="thongbao" data-role="admin lanh_dao bks" title="Thông báo: cảnh báo vượt gói + chi phí đang chờ duyệt" aria-label="Thông báo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="tb-dem" class="dy-dem" hidden></span></button>
       <!-- V08.19.11.26: gom Đơn vị + Ngôn ngữ vào 1 nút ⚙; sáng / tối và Hướng dẫn thành nút biểu tượng nhỏ -->
       <div class="tab-grp cai-grp" data-grp="cai">
         <button type="button" class="tab-grp-btn cai-btn" data-grp-toggle aria-expanded="false" aria-haspopup="true" title="Tiền tệ và đơn vị hiển thị số tiền"><span id="cai-dv" class="cai-dv">VND</span><span class="caret">▾</span></button>
