@@ -2,6 +2,9 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V22.01.12.26 – Hộp "Sửa phần việc": chọn "Đã ký HĐ" có nút "+ Tạo HĐ mới"
+- Trước: "Đã ký HĐ" chỉ nối được HĐ đã có, không có chỗ nhập HĐ mới. Nay (TĐ2, chưa chọn HĐ có sẵn): nút "+ Tạo HĐ mới cho phần việc này" → mở form HĐ đầy đủ (số HĐ, ngày ký, giá trị, VAT), phần việc chọn sẵn, mang theo đối tác / giá trị đang gõ; lưu xong phần việc tự nối HĐ. TĐ1: ghi chú "HĐ ký cho gói nhập ở TĐ2". pv-noi-hd 28 ĐẠT.
+
 ## V21.01.12.26 – Chuẩn bị bàn giao mã (nhánh ban-giao-01.12.26)
 - Dọn: xoá public/motion.js (không trang nào nạp), thư viện SheetJS trong public/vendor (không tham chiếu), 3 hằng không dùng (LOP, TP_TAG, NHOM_NGAN). Gom ban-giao/ vào docs/ban-giao/.
 - Thêm docs/BAN-GIAO-CODE.md (kiến trúc, nghiệp vụ, nợ kỹ thuật) và scripts/README.md (liệt kê từng bài kiểm thử); các bài kiểm thử nhận địa chỉ máy chủ qua BKS_URL.

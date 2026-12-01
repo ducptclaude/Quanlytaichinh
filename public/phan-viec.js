@@ -93,6 +93,11 @@ function pvMoForm(goiId, pvId) {
       <label data-pvdt>${esc(dtTen)} *<input name="doi_tac" maxlength="200" list="pv-dt-list" value="${esc(x?.doi_tac || '')}" placeholder="Tên ${esc(dtTen.toLowerCase())}"><datalist id="pv-dt-list">${ten.map((t) => `<option value="${esc(t)}">`).join('')}</datalist></label>
       <label>Giá trị (trước VAT)<input name="gia_tri" inputmode="decimal" value="${x?.gia_tri === null || x?.gia_tri === undefined ? '' : esc(money(x.gia_tri))}" placeholder="VD 50tr · 1,2 tỷ · để trống = chưa có giá"></label>
       <label data-pvhd>HĐ đầu vào<select name="hd_id"><option value="">— chưa nối —</option>${hds.map((h) => `<option value="${h.id}" ${x?.hd_id === h.id ? 'selected' : ''}>${esc(h.so_ma)}${h.doi_tac ? ' · ' + esc(h.doi_tac) : ''} · ${pvTien(h.gia_tri)}${h.goi_id && h.goi_id !== g.id ? ' (gắn gói khác)' : !h.goi_id ? ' (chưa gắn gói)' : ''}</option>`).join('')}</select></label>
+      <div class="pv-w2 pv-taohd" data-pvhd2>${PV.cp && typeof taoHdChoGoi === 'function'
+        ? (tdDangChon() === 2 && g.tinh_trang !== 'dong'
+          ? `<span class="muted small">HĐ chưa có trong danh sách?</span> <button type="button" class="sm primary" data-pvtaohd="${g.id}">+ Tạo HĐ mới cho phần việc này</button> <span class="muted small">(nhập số HĐ, ngày ký, giá trị, VAT – như các HĐ khác; lưu xong phần việc tự nối HĐ)</span>`
+          : `<span class="muted small">HĐ ký cho gói nhập ở <b>TĐ2</b>: chuyển sang TĐ2 rồi bấm <b>+ HĐ</b> ở dòng phần việc (hoặc mở lại hộp này ở TĐ2).</span>`)
+        : ''}</div>
       <label class="pv-w2">Ghi chú<input name="ghi_chu" maxlength="500" value="${esc(x?.ghi_chu || '')}"></label>
       <div class="pv-w2 pv-xem" id="pv-xem"></div>
       <div class="pv-w2 form-actions"><button type="button" data-close>Huỷ</button><button type="submit" class="primary">${x ? 'Lưu' : '+ Thêm phần việc'}</button></div>
@@ -101,7 +106,7 @@ function pvMoForm(goiId, pvId) {
   const td1Khoa = ['trinh', 'duyet'].includes(D.td1_tt), G = td1Khoa ? g.hien_tai : g.td1;
   const cap = () => {
     const tt = f.trang_thai.value;
-    $('[data-pvdt]', f).hidden = tt === 'chua'; $('[data-pvhd]', f).hidden = tt !== 'da_ky';
+    $('[data-pvdt]', f).hidden = tt === 'chua'; $('[data-pvhd]', f).hidden = tt !== 'da_ky'; $('[data-pvhd2]', f).hidden = tt !== 'da_ky' || Boolean(f.hd_id.value);
     const raw = parseMoney(f.gia_tri.value), v = raw === '' || raw === '-' ? 0 : Number(raw);
     const khac = D.pv.filter((y) => y.goi_id === g.id && y.id !== x?.id).reduce((a, y) => a + (Number(y.gia_tri) || 0), 0), S = khac + (Number.isFinite(v) ? v : 0);
     const hd = tt === 'da_ky' && f.hd_id.value ? D.hd.find((h) => h.id === Number(f.hd_id.value)) : null;
@@ -117,6 +122,15 @@ function pvMoForm(goiId, pvId) {
     cap();
   });
   cap();
+  dlg.querySelector('[data-pvtaohd]')?.addEventListener('click', () => {
+    const goc = { doi_tac: f.doi_tac.value.trim(), gia_tri: f.gia_tri.value.trim(), ten: f.ten.value.trim() };
+    if (!x) return alert('Lưu phần việc trước (trạng thái Dự kiến), rồi bấm + HĐ ở dòng phần việc để tạo HĐ.');
+    dlg.close(); taoHdChoGoi(g.id, x.id);
+    const e = $('#c-form')?.elements; if (!e) return;
+    if (goc.doi_tac) e.doi_tac.value = goc.doi_tac;
+    if (goc.gia_tri) { e.gia_tri.value = goc.gia_tri; e.gia_tri.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (e.hang_muc && goc.ten && !e.hang_muc.value.trim()) e.hang_muc.value = goc.ten;
+  });
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const raw = parseMoney(f.gia_tri.value);

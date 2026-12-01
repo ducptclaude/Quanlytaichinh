@@ -77,6 +77,14 @@ let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; 
   t = await p.evaluate(() => ({ pv: [...document.querySelectorAll('#tpn-dlg tr.tp-r-pv')].map((r) => r.innerText.replace(/\s+/g, ' ').trim()), tag: [...document.querySelectorAll('#tpn-dlg .tp-pv-tag')].map((s) => s.innerText) }));
   chk('A: sau ký – còn Ván khuôn + còn lại, HĐ-CT01 mang nhãn Cốt thép', t.pv.length === 2 && !t.pv.some((r) => /Cốt thép/.test(r)) && t.tag.includes('Cốt thép'), t);
   if (SP) await (await p.$('#tpn-dlg')).screenshot({ path: `${SP}/pv-a2.png` });
+  // V22.01.12.26: hộp Sửa phần việc – chọn "Đã ký HĐ" có nút "+ Tạo HĐ mới" mở form HĐ đầy đủ (phần việc chọn sẵn, số đang gõ mang theo)
+  await p.click(`#tpn-dlg [data-pvsua="${vk}"]`); await p.waitForTimeout(600);
+  await p.selectOption('#pv-f [name=trang_thai]', 'da_ky'); await p.fill('#pv-f [name=doi_tac]', 'VK1'); await p.waitForTimeout(200);
+  chk('Sửa phần việc → Đã ký HĐ: hiện nút "+ Tạo HĐ mới"', await p.evaluate(() => Boolean(document.querySelector('#pv-dlg [data-pvtaohd]')?.offsetParent)));
+  await p.click('#pv-dlg [data-pvtaohd]'); await p.waitForTimeout(900);
+  const fh = await p.evaluate(() => { const e = $('#c-form').elements; return { mo: !document.querySelector('#pv-dlg[open]'), pv: e.pv.value, dt: e.doi_tac.value, gt: e.gia_tri.value, sv: e.sau_vat.value, so: Boolean(e.so_tp.offsetParent) }; });
+  chk('mở form HĐ đầy đủ: phần việc Ván khuôn chọn sẵn, đối tác VK1, giá trị 30.000.000, có ô Số HĐ', fh.mo && fh.pv === String(vk) && fh.dt === 'VK1' && /30\.000\.000/.test(fh.gt) && /30\.000\.000/.test(fh.sv) && fh.so, fh);
+  await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close())); await mo();
   // V07.01.12.26: khu Gói & Thầu phụ gộp vào hộp HĐ › – thêm / sửa phần việc ngay trong hộp, không còn mục menu riêng
   chk('menu không còn mục Gói & Thầu phụ', !(await p.$('[data-tab="goitp"]')));
   await p.click(`#tpn-dlg [data-pvthem="${g2}"]`); await p.waitForTimeout(600);
