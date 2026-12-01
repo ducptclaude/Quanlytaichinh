@@ -4129,3 +4129,15 @@ dialog.pv-dlg { width: min(760px, calc(100vw - 24px)); }
 .act-list .act-item.primary { color: var(--fg-navy); background: transparent; }
 .act-list .act-item.danger { color: #dc2626; }
 .act-list .act-item.danger:hover { background: rgba(220,38,38,.08); }
+/* V24.01.12.26: màu riêng từng TĐ ở trang nhập (giống bảng 3 TĐ của Báo cáo): TĐ1 xanh navy · TĐ2 cà phê · TĐ3 xanh teal */
+:root { --td1c: #1f3a6e; --td1c2: #3462a3; --td2c: #8a5a2b; --td2c2: #b07338; --td3c: #1d7a6f; --td3c2: #2a9d8f; }
+.i-tdseg button.td-b1 b { color: var(--td1c2); } .i-tdseg button.td-b2 b { color: var(--td2c2); } .i-tdseg button.td-b3 b { color: var(--td3c2); }
+.i-tdseg button.td-b1.on { background: linear-gradient(135deg, var(--td1c), var(--td1c2)); box-shadow: 0 4px 10px -5px rgba(31,58,110,.8); }
+.i-tdseg button.td-b2.on { background: linear-gradient(135deg, var(--td2c), var(--td2c2)); box-shadow: 0 4px 10px -5px rgba(138,90,43,.8); color: #fff3e6; }
+.i-tdseg button.td-b3.on { background: linear-gradient(135deg, var(--td3c), var(--td3c2)); box-shadow: 0 4px 10px -5px rgba(29,122,111,.8); color: #e6fffb; }
+.i-tdseg button.on b { color: #fff !important; }
+body[data-tdk="1"] { --tdc: var(--td1c); --tdc2: var(--td1c2); } body[data-tdk="2"] { --tdc: var(--td2c); --tdc2: var(--td2c2); } body[data-tdk="3"] { --tdc: var(--td3c); --tdc2: var(--td3c2); }
+body[data-tdk] #tab-cost .cf-seg .cf-tab, body[data-tdk] #tab-revenue .cf-seg .cf-tab { background: linear-gradient(135deg, var(--tdc), var(--tdc2)); }
+body[data-tdk] #tab-cost .dtcp-table thead th, body[data-tdk] #tab-revenue table.data thead th { border-top: 3px solid var(--tdc2); }
+body[data-tdk] #tab-cost .dtcp-table thead th { color: var(--tdc); }
+body[data-tdk] .tpn-dlg .tp-dlg-head h3, body[data-tdk] .tp-dlg .tp-dlg-head h3 { color: var(--tdc); }

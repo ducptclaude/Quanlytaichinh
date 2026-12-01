@@ -2,6 +2,9 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V24.01.12.26 – Màu riêng từng TĐ ở trang nhập (giống bảng 3 TĐ của Báo cáo)
+- TĐ1 xanh navy · TĐ2 cà phê · TĐ3 xanh teal: nút chọn TĐ (Chi phí, Doanh thu), nhãn "Bảng DT-CP TĐk", viền trên + chữ tiêu đề bảng DT-CP, tiêu đề hộp HĐ ›/HĐ đầu vào theo TĐ đang nhập (body[data-tdk]).
+
 ## V23.01.12.26 – Hộp HĐ ›: các nút mỗi dòng gộp vào 1 nút "Thao tác ▾"
 - Dòng có từ 2 nút (gói: + Phần việc / + Hợp đồng / ± Gói / Đóng gói; phần việc: + Hợp đồng / Sửa / Lịch sử / Xoá) → 1 nút "Thao tác ▾" mở danh sách thả xuống (đặt theo nút, không bị khung bảng cắt; Esc / bấm ra ngoài / cuộn thì đóng). Dòng 1 nút (Chi tiết, Lịch sử gói, ± Nhóm) giữ nguyên. Trong danh sách ghi đầy đủ "Hợp đồng" thay "HĐ".
 - Kiểm tra: pv-noi-hd 30 · goi-td2 7 · luong 17 · cp-khac 13 · cpk-thanh-toan 8 · nhom-ps 13.

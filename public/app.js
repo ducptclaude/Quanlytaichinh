@@ -752,8 +752,9 @@ function renderTdMode() {
 function renderTdPick() {
   renderTdMode();
   const n = tdDangChon();
+  document.body.dataset.tdk = String(n); // V24.01.12.26: màu theo TĐ đang nhập (TĐ1 navy · TĐ2 cà phê · TĐ3 teal) – như bảng Báo cáo
   $$('[data-td-pick]').forEach((el) => {
-    el.innerHTML = TD_PICK.map(([k, t]) => `<button type="button" data-tdpick="${k}" class="${k === n ? 'on' : ''}" title="Đang nhập cho TĐ${k} – ${t}. Dùng chung với Báo cáo"><b>TĐ${k}</b> ${t}</button>`).join('');
+    el.innerHTML = TD_PICK.map(([k, t]) => `<button type="button" data-tdpick="${k}" class="td-b${k} ${k === n ? 'on' : ''}" title="Đang nhập cho TĐ${k} – ${t}. Dùng chung với Báo cáo"><b>TĐ${k}</b> ${t}</button>`).join('');
   });
 }
 // Chọn TĐ ở Nhập liệu: đổi luôn TĐ của Báo cáo; ô "Thuộc thời điểm" của dòng mới nhảy theo
