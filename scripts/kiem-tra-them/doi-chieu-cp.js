@@ -2,7 +2,7 @@
 //  (1) máy chủ cp_nhom (Chi phí › bảng DT-CP) · (2) thẻ tổng trang Chi phí (giao diện tự cộng) · (3) Báo cáo mục IV (c1/c2/c3)
 // Chạy: BKS_PASS=... node scripts/kiem-tra-them/doi-chieu-cp.js [url]
 const { chromium } = require('playwright');
-const B = process.argv[2] || 'http://127.0.0.1:3002';
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002');
 let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; console.log('  LỆCH:', t, x); } };
 (async () => {
   const br = await chromium.launch(); const p = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage();

@@ -1,7 +1,7 @@
 // V16.27.11.26 – Mở khoá dự án 1 lần = mở mọi khoá số của dự án (nhóm đã quyết toán, dòng HĐ đầu vào đã có số QT…); khoá lại = khoá hết
 // Lỗi khoá trả kèm mo_khoa_da (mã dự án) để trang hỏi Passcode 1 lần rồi làm tiếp. Khoá TĐ đã trình / duyệt không bị mở.
 // Chạy: BKS_PASS=... BKS_PC=... node scripts/kiem-tra-them/mo-khoa-1-lan.js [url]
-const B = process.argv[2] || 'http://127.0.0.1:3002'; let ck = '';
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002'); let ck = '';
 const H = () => ({ 'Content-Type': 'application/json', 'X-Requested-With': 'fetch', Origin: B, Cookie: ck });
 const call = async (m, u, b) => { const r = await fetch(B + u, { method: m, headers: H(), body: b ? JSON.stringify(b) : undefined, redirect: 'manual' }); const sc = r.headers.getSetCookie(); if (sc.length) ck = sc.map((c) => c.split(';')[0]).join('; '); let j = null; try { j = await r.json(); } catch { /* */ } return { s: r.status, j }; };
 let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; console.log('  LỖI:', t, x); } };

@@ -2,7 +2,7 @@
 //  (4) xoá khoản: hộp 3 nút · (5) Sửa lần chi · (6) dòng TỔNG hộp HĐ › cộng CP khác
 // Chạy: BKS_PASS=... BKS_PC=... node scripts/kiem-tra-them/sau-viec.js [url]
 const { chromium } = require('playwright');
-const B = process.argv[2] || 'http://127.0.0.1:3002';
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002');
 let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; console.log('  LỖI:', t, x); } };
 (async () => {
   const br = await chromium.launch(); const p = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage();

@@ -1,7 +1,7 @@
 // V06.27.11.26 – Nút "Chi tiết ›" ở dòng con gián tiếp (Lương / Thưởng…) trên bảng DT-CP: danh sách khoản theo 3 TĐ + thêm khoản ngay tại TĐ đang xem
 // Chạy: BKS_PASS=... node scripts/kiem-tra-them/chi-tiet-khoan.js [url]
 const { chromium, devices } = require('playwright');
-const B = process.argv[2] || 'http://127.0.0.1:3002';
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002');
 let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; console.log('  LỖI:', t, x); } };
 (async () => {
   const br = await chromium.launch();

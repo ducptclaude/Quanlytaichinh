@@ -1,7 +1,7 @@
 // V06.26.11.26 – Kiểm tra trình / duyệt / khoá TĐ2, TĐ3 (cùng cách TĐ1) + bảng DT-CP TĐ2 (± điều chỉnh) / TĐ3 (chỉ xem)
 // Chạy: BKS_PASS=... BKS_PC=... node scripts/kiem-tra-them/td23.js [url]  (cần dữ liệu mẫu DEMO-xx, tài khoản admin)
 const { chromium } = require('playwright');
-const B = process.argv[2] || 'http://127.0.0.1:3002';
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002');
 let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; console.log('  LỖI:', t, x); } };
 (async () => {
   const br = await chromium.launch(); const p = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage();

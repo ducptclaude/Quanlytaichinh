@@ -2,7 +2,7 @@
 // Tình huống người dùng: CP khác "Vệ sinh công nghiệp" phát sinh TĐ3 7,5tr -> thanh toán 5tr -> đã trả 5, còn lại 2,5; xoá -> 0
 // Chạy: BKS_PASS=... node scripts/kiem-tra-them/cpk-thanh-toan.js [url] [thư mục ảnh]
 const { chromium } = require('playwright');
-const B = process.argv[2] || 'http://127.0.0.1:3002', SP = process.argv[3];
+const B = process.argv[2] || (process.env.BKS_URL || 'http://127.0.0.1:3002'), SP = process.argv[3];
 let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; console.log('  LỖI:', t, x); } };
 (async () => {
   const br = await chromium.launch(); const p = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage();
