@@ -2,6 +2,10 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V18.01.12.26 – Sửa lỗi gợi ý khi chọn Phần việc trong form "Thêm HĐ cho gói"
+- Lỗi: tự điền giá trị nhưng ô "Giá trị (sau VAT)" không tính lại (giữ số cũ); đổi phần việc thì nhà thầu / hạng mục vẫn giữ của phần việc trước.
+- Sửa: đổi phần việc -> thay các ô do phần việc trước tự điền (ô người dùng tự gõ thì giữ), phần việc không có đối tác thì để trống; tính lại giá trị sau VAT. pv-noi-hd 25 ĐẠT.
+
 ## V17.01.12.26 – Thẻ đang chọn nổi bật + hộp CP khác cũng tách 2 thẻ
 - Thẻ đang chọn: nền xanh đậm chuyển xanh ngọc, chữ trắng, có bóng. Bộ chuyển thẻ dùng chung cho mọi hộp (THE_HOP theo id hộp).
 - Hộp CP khác (chi phí trực tiếp): 2 thẻ GIÁ TRỊ (giá trị phát sinh, điều chỉnh TĐ2, chốt TĐ3) · THANH TOÁN (bảng + ô ghi thanh toán). Mở mới = thẻ Giá trị; lưu xong giữ thẻ đang xem.

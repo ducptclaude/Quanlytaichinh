@@ -1767,11 +1767,13 @@ function initCostForm() {
   cForm.dataset.ready = '1';
   cForm.addEventListener('change', (ev) => {
     if (ev.target.name !== 'pv') return napPvChon();
-    const x = pvCost.find((y) => y.id === Number(ev.target.value)); if (!x) return;
-    const e = cForm.elements;
-    if (x.doi_tac) { e.doi_tac.value = x.doi_tac; }
-    if (x.gia_tri !== null && x.gia_tri !== undefined) e.gia_tri.value = money(x.gia_tri);
-    if (e.hang_muc && !e.hang_muc.value.trim()) e.hang_muc.value = x.ten;
+    // V18.01.12.26: đổi phần việc -> thay các ô do phần việc trước tự điền (ô người dùng tự gõ thì giữ); tính lại giá trị sau VAT
+    const x = pvCost.find((y) => y.id === Number(ev.target.value)), e = cForm.elements;
+    let cu = {}; try { cu = JSON.parse(cForm.dataset.pvAuto || '{}'); } catch {}
+    const moi = x ? { doi_tac: x.doi_tac || '', gia_tri: x.gia_tri === null || x.gia_tri === undefined ? '' : money(x.gia_tri), hang_muc: x.ten || '' } : { doi_tac: '', gia_tri: '', hang_muc: '' };
+    for (const f of ['doi_tac', 'gia_tri', 'hang_muc']) { const o = e[f]; if (!o) continue; if (!o.value.trim() || o.value === (cu[f] ?? '')) o.value = moi[f]; }
+    cForm.dataset.pvAuto = JSON.stringify(moi);
+    e.gia_tri.dispatchEvent(new Event('input', { bubbles: true }));
   });
   // Nhóm Thầu phụ (tạo HĐ thầu phụ) thuộc quyền QS; các nhóm chi phí còn lại thuộc quyền Kế toán
   const duocNhap = (code) => (code === 'thau_phu' ? can('hd') : HDV.includes(code) ? can('tien') || can('hd') : can('tien'));
@@ -1806,6 +1808,7 @@ if (cForm?.elements.hang_muc) {
 }
 function resetCostForm(nhom, sub) {
   setTimeout(napPvChon, 0);
+  delete cForm.dataset.pvAuto;
   const keepNhom = nhom || cForm.elements.nhom.value;
   const keepSub = sub || cForm.elements.nhom_con.value;
   cForm.reset();

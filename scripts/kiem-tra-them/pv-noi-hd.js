@@ -41,6 +41,14 @@ let ok = 0, loi = 0; const chk = (t, c, x = '') => { if (c) ok++; else { loi++; 
   await p.selectOption('#c-form [name=goi]', String(g2)); await p.waitForTimeout(200);
   chk('B: gói không có phần việc -> ẩn ô Phần việc', await p.evaluate(() => $('#c-pv-wrap').hidden));
   await p.selectOption('#c-form [name=goi]', String(g)); await p.waitForTimeout(200);
+  // V18.01.12.26: đổi phần việc -> đối tác / giá trị / hạng mục đổi theo, giá trị sau VAT tính lại
+  await p.selectOption('#c-form [name=pv]', String(vk)); await p.waitForTimeout(200);
+  let ff = await p.evaluate(() => { const e = $('#c-form').elements; return { dt: e.doi_tac.value, gt: e.gia_tri.value, hm: e.hang_muc.value, sv: e.sau_vat.value }; });
+  chk('đổi sang Ván khuôn: XYZ · 30.000.000 · hạng mục Ván khuôn · sau VAT 30.000.000', ff.dt === 'XYZ' && /30\.000\.000/.test(ff.gt) && ff.hm === 'Ván khuôn' && /30\.000\.000/.test(ff.sv), ff);
+  await p.fill('#c-form [name=hang_muc]', 'Tự gõ'); await p.selectOption('#c-form [name=pv]', String(ct)); await p.waitForTimeout(200);
+  ff = await p.evaluate(() => { const e = $('#c-form').elements; return { dt: e.doi_tac.value, gt: e.gia_tri.value, hm: e.hang_muc.value, sv: e.sau_vat.value }; });
+  chk('đổi lại Cốt thép: ABC · 50.000.000 · sau VAT 50.000.000; hạng mục tự gõ giữ nguyên', ff.dt === 'ABC' && /50\.000\.000/.test(ff.gt) && ff.hm === 'Tự gõ' && /50\.000\.000/.test(ff.sv), ff);
+  await p.fill('#c-form [name=hang_muc]', 'Cốt thép');
   await p.selectOption('#c-form [name=pv]', String(ct)); await p.waitForTimeout(200);
   await p.fill('#c-form [name=so_tp]', 'HĐ-CT01'); await p.fill('#c-form [name=ngay]', '01/03/2026');
   await p.evaluate(() => $('#c-form').requestSubmit()); await p.waitForTimeout(2500);
