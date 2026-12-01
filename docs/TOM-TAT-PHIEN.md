@@ -2,6 +2,9 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V09.01.12.26 – Gói không tự giảm được thì báo lý do
+- Lưu / xoá phần việc mà tổng < gói nhưng gói không giảm: hiện thông báo lý do (gói đóng · TĐ2 khoá · dự án khoá số · số gói TĐ1 nhập tay / tự tăng trước V08 · gói đã sửa tay · phần chênh là ± Gói tay). Người dùng báo DA-05 gói Kết cấu (tự tăng) chưa giảm – cần lý do để xử lý.
+
 ## V08.01.12.26 – Phần việc ↔ gói đồng bộ: hiển thị đúng cột + gói tự GIẢM (người dùng duyệt A + B)
 - **A. Hiển thị** (hộp HĐ ›): dòng phần việc ghi giá trị ở cả cột TĐ trước và TĐ đang xem (phần việc = 1 số chung TĐ1→TĐ3); cột ± ghi "="; "% gói" đặt cạnh tên (TĐ2/3), TĐ1 vẫn ở cột tỷ trọng.
 - **B. Gói tự giảm:** tổng phần việc giảm (sửa / xoá) → chỉ bớt phần gói đã **tự tăng**, không thấp hơn số gói gốc; ± Gói / sửa gói tay giữ nguyên.

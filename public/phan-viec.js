@@ -134,7 +134,7 @@ function pvMoForm(goiId, pvId) {
 function pvBao(v) {
   document.querySelectorAll('.dy-toast').forEach((t) => t.remove());
   const t = document.createElement('div'); t.className = 'dy-toast pv-toast';
-  t.innerHTML = v.giam ? `↓ Phần việc giảm → gói bớt phần đã tự tăng −${esc(pvTien(v.giam))} (${esc(v.td)}). ${esc(v.thong_diep)}` : `⚠ Phần việc vượt gói +${esc(pvTien(v.vuot))} (${esc(v.td)}). ${esc(v.thong_diep)}`;
+  t.innerHTML = v.giu ? `ⓘ ${esc(v.thong_diep)}` : v.giam ? `↓ Phần việc giảm → gói bớt phần đã tự tăng −${esc(pvTien(v.giam))} (${esc(v.td)}). ${esc(v.thong_diep)}` : `⚠ Phần việc vượt gói +${esc(pvTien(v.vuot))} (${esc(v.td)}). ${esc(v.thong_diep)}`;
   document.body.appendChild(t); setTimeout(() => t.classList.add('on'), 20); setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 400); }, 12000);
 }
 // ---------- Lịch sử ----------
