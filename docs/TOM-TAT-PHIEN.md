@@ -2,6 +2,11 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V21.01.12.26 – Chuẩn bị bàn giao mã (nhánh ban-giao-01.12.26)
+- Dọn: xoá public/motion.js (không trang nào nạp), thư viện SheetJS trong public/vendor (không tham chiếu), 3 hằng không dùng (LOP, TP_TAG, NHOM_NGAN). Gom ban-giao/ vào docs/ban-giao/.
+- Thêm docs/BAN-GIAO-CODE.md (kiến trúc, nghiệp vụ, nợ kỹ thuật) và scripts/README.md (liệt kê từng bài kiểm thử); các bài kiểm thử nhận địa chỉ máy chủ qua BKS_URL.
+- Không đổi hành vi. Kiểm thử: tester 4.518 / 0 lỗi, kiem-tra-goi 246 / 0, pv-noi-hd 26, phan-viec 37, pv-giam 12, doi-chieu-cp 73 khớp, do-toan-bo 0 lỗi trang.
+
 ## V20.01.12.26 – Sửa theo rà soát số liệu (revi) – người dùng duyệt "ok cả 3"
 - **"Còn lại chưa giao"** (hộp HĐ ›): (1) phần việc đã ký HĐ = giá trị HĐ sau VAT tại đúng TĐ đang xem (TĐ1 ký · TĐ2 sau điều chỉnh · TĐ3 quyết toán); (2) VAT theo từng dòng HĐ, không theo VAT gói; (3) trừ mua lẻ đã gắn gói + hiện dòng "Mua lẻ đã chi". Máy chủ: giá trị phần việc theo HĐ dùng TĐ2 (sau điều chỉnh) khi TĐ1 đã trình/duyệt; giá trị ký bỏ dòng phát sinh TĐ3.
 - Lỗi nhỏ: nhớ số gói gốc chỉ khi tự tăng đã ghi / đang chờ duyệt; yêu cầu chưa duyệt / đã huỷ thì không báo nhầm "đã sửa tay". "Tháng hiện tại" của tình trạng dự án lấy theo giờ Việt Nam (khớp phần còn lại).
