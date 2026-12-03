@@ -1349,7 +1349,8 @@ function bDonut(el, all) {
     if (x.val / total >= 0.06) { const [lx, ly] = pt(mid, (R + r0) / 2); svgEl('text', { x: lx, y: ly + 4, 'text-anchor': 'middle', class: 'f-donut-pct' }, svg).textContent = Math.round((x.val / total) * 100) + '%'; }
     a = a1;
   }
-  svgEl('text', { x: c, y: c - 2, 'text-anchor': 'middle', class: 'pie-c1' }, svg).textContent = bTy(total).replace(/,00$/, '');
+  { const t = bTy(total).replace(/,00$/, ''), fs = Math.max(10, Math.min(18, Math.floor((2 * r0 - 14) / (t.length * 0.64)))); // V01.03.12.26: số dài (đơn vị Đồng) tự thu nhỏ cho vừa lỗ tròn
+    const e = svgEl('text', { x: c, y: c - 2, 'text-anchor': 'middle', class: 'pie-c1' }, svg); e.textContent = t; e.style.fontSize = fs + 'px'; }
   svgEl('text', { x: c, y: c + 16, 'text-anchor': 'middle', class: 'pie-c2' }, svg).textContent = TYD();
   const ul = document.createElement('ul');
   ul.className = 'pie-legend';

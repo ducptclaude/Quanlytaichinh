@@ -2,6 +2,9 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V01.03.12.26 – Vòng tròn "Cơ cấu chi phí": số tổng ở giữa không còn tràn
+- Đơn vị "Đồng" làm số tổng dài hơn lỗ tròn → chữ tự thu nhỏ theo độ dài (10–18px) cho vừa. Đã thử số 17 ký tự (1.354.509.431.000) vừa trên máy tính + iPhone.
+
 ## V24.01.12.26 – Màu riêng từng TĐ ở trang nhập (giống bảng 3 TĐ của Báo cáo)
 - TĐ1 xanh navy · TĐ2 cà phê · TĐ3 xanh teal: nút chọn TĐ (Chi phí, Doanh thu), nhãn "Bảng DT-CP TĐk", viền trên + chữ tiêu đề bảng DT-CP, tiêu đề hộp HĐ ›/HĐ đầu vào theo TĐ đang nhập (body[data-tdk]).
 
