@@ -1,5 +1,6 @@
 /* Từ điển Tiếng Việt → English (thuật ngữ ngành xây dựng). Tự sinh – sửa câu dịch tại đây. {} = chỗ số liệu. */
 window.BKS_EN = {
+"⤓ Tải PDF: Hướng dẫn nhập liệu Doanh thu – Chi phí (có ảnh, chú thích)": "⤓ Download PDF: Revenue – Cost data entry guide (annotated screenshots)",
 "+ Hợp đồng": "+ Contract",
 "Thao tác ▾": "Actions ▾",
 "Không ký (gói đóng)": "Not signed (package closed)",

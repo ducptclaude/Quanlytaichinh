@@ -82,6 +82,7 @@ Người dùng là quản lý dự án xây dựng / tài chính / Ban Kiểm so
 - Chạy 1 bài riêng: `BKS_PASS=<mk> BKS_PC=<passcode 8 số> node scripts/kiem-tra-them/<tên>.js [url]` (Playwright; in `KẾT QUẢ: n ĐẠT, m LỖI`).
   Tên bài nói lên phạm vi: `luong`, `du-tru-chung`, `chi-tiet-khoan`, `mot-bang`, `chi-theo-khoan`, `cp-khac`, `cpk-thanh-toan`, `goi-td2`, `hd-hang-muc`,
   `td23`, `tdk`, `duyet`, `phan-viec` (phần việc của gói, tự tăng gói, Thông báo), `pv-noi-hd` (phần việc ↔ HĐ đầu vào, gộp trong hộp HĐ ›), `pv-giam` (gói tự giảm theo phần việc), `hd-2the` (hộp HĐ đầu vào 2 thẻ Giá trị / Thanh toán), `pv-con-lai` (còn lại chưa giao: điều chỉnh, VAT HĐ, mua lẻ), `khoa-du-an`, `mo-khoa-1-lan`, `sau-viec`, `chan-xem-ma`, `doi-chieu-cp` (máy chủ = thẻ tổng = Báo cáo mục IV), `do-toan-bo` (dò mọi trang / hộp, máy tính + điện thoại).
+- Tài liệu PDF "Hướng dẫn nhập liệu Doanh thu – Chi phí" (ảnh chụp đánh số chú thích): `BKS_PASS=... node scripts/tao-huong-dan-pdf.js` (máy chủ thử đã seed) → `public/tai-lieu/HUONG-DAN-NHAP-LIEU.pdf` (tải ở trang Hướng dẫn, cần đăng nhập). Đổi giao diện nhập liệu thì chạy lại để cập nhật ảnh.
 - Giới hạn 120 lệnh ghi/phút → **khởi động lại máy chủ + seed lại giữa các bài**; không chạy song song nhiều bài trên cùng 1 máy chủ.
 - `node_modules` có thể chưa cài trong phiên: cài (`npm i`) hoặc trỏ tạm; **không** đưa `node_modules` lên GitHub.
 

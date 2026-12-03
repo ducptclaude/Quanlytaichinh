@@ -445,6 +445,7 @@
         <div>
           <h1>Hướng dẫn sử dụng</h1>
           <p class="muted">Nhập đúng chỗ – đúng thời điểm – đúng đơn vị, số liệu báo cáo sẽ tự khớp. Bấm một mục bên dưới để xem.</p>
+          <a class="gd-pdf" href="/tai-lieu/HUONG-DAN-NHAP-LIEU.pdf" target="_blank" rel="noopener" title="Tài liệu 16 trang: ảnh chụp từng màn hình nhập Doanh thu – Chi phí, đánh số chú thích">⤓ Tải PDF: Hướng dẫn nhập liệu Doanh thu – Chi phí (có ảnh, chú thích)</a>
         </div>
         <nav class="gd-toc" aria-label="Mục lục hướng dẫn">
           <a href="#gd-quytac" data-gd="gd-quytac"><b>1</b> Quy tắc nhập liệu &amp; số liệu</a>
@@ -523,6 +524,8 @@
             <span class="gd-bar"><i class="du" style="width:100%"></i></span><small>đủ / vượt</small>
             <span class="gd-bar"><i class="thieu" style="width:85%"></i></span><small>đã QT mà thiếu</small></div>
           <div><b>Nhãn</b><span class="st st-tam-tinh">Tạm tính</span><span class="tp-ps">Phát sinh</span><span class="st st-hoan-thanh">🔒 Đã đóng QT</span></div>
+          <div><b>Thời điểm</b><span class="gd-td" style="background:#1f3a6e">TĐ1 navy</span><span class="gd-td" style="background:#8a5a2b">TĐ2 cà phê</span><span class="gd-td" style="background:#1d7a6f">TĐ3 teal</span><small>nút chọn TĐ, nhãn bảng DT-CP đổi màu theo TĐ đang nhập</small></div>
+          <div><b>Phần việc</b><span class="pv-st pv-s0">Chưa có</span><span class="pv-st pv-s1">Dự kiến</span><span class="pv-st pv-s2">✓ Đã ký HĐ</span><small>🔔 chuông góc phải trên: cảnh báo vượt gói, chi phí chờ duyệt</small></div>
         </div>
       </div>
 
@@ -583,17 +586,17 @@
         <div class="gd-steps">
           <div class="gd-step td1"><div class="gd-step-h"><span class="gd-pill td1">TĐ1</span>Dự trù khi ký HĐ CĐT</div><ol>
             <li>Bảng DT-CP: gõ dự trù từng nhóm (<code>150tr</code>, <code>1,2 tỷ</code>, <code>6%</code> doanh thu, <code>40tr+5tr</code>) → <b>Lưu bảng</b>.</li>
-            <li>Đã có nhà thầu: <b>HĐ ›</b> → <b>+ HĐ</b> (số HĐ, đối tác, giá trị ký). Chưa có: để số dự trù làm <b>gói tạm tính</b>.</li>
+            <li>Đã có nhà thầu: <b>HĐ ›</b> → nút <b>+ HĐ</b> cuối hộp (số HĐ, đối tác, giá trị ký). Chưa có: để số dự trù làm <b>gói tạm tính</b>; chia gói thành phần việc: dòng gói → <b>Thao tác ▾</b> → <b>+ Phần việc</b>.</li>
             <li>Xong bấm <b>Trình duyệt TĐ1</b>.</li></ol></div>
           <div class="gd-step td2"><div class="gd-step-h"><span class="gd-pill td2">TĐ2</span>Ký HĐ thật &amp; điều chỉnh</div><ol>
-            <li>Ký HĐ cho gói: <b>HĐ ›</b> → dòng gói → <b>+ HĐ</b> (nhiều nhà thầu: thêm nhiều HĐ). Gói hiện nhãn <b>chưa ký HĐ X</b> = phần dự trù chưa ký, vẫn tính vào chi phí.</li>
-            <li>Đổi số dự trù của riêng 1 gói: <b>± Gói</b> (gõ số mới). Không ký thêm nữa: <b>Đóng gói</b> → TĐ2 = HĐ đã ký + mua lẻ.</li>
-            <li>Tăng / giảm HĐ, thêm PL: bấm <b>số HĐ</b> → đợt điều chỉnh / <b>+ Thêm PL</b>. Điều chỉnh chung cả nhóm: <b>± Nhóm</b>.</li>
+            <li>Ký HĐ cho gói: <b>HĐ ›</b> → dòng gói (hoặc dòng phần việc) → <b>Thao tác ▾</b> → <b>+ Hợp đồng</b> (nhiều nhà thầu: thêm nhiều HĐ). Gói hiện nhãn <b>chưa ký HĐ X</b> = phần dự trù chưa ký, vẫn tính vào chi phí.</li>
+            <li>Đổi số dự trù của riêng 1 gói: <b>Thao tác ▾</b> → <b>± Gói</b> (gõ số mới). Không ký thêm nữa: <b>Đóng gói</b> → TĐ2 = HĐ đã ký + mua lẻ; phần việc chưa ký hiện mờ "Không ký (gói đóng)", không tính.</li>
+            <li>Tăng / giảm HĐ, thêm PL: bấm <b>số HĐ</b> (hoặc <b>Chi tiết</b>) → thẻ <b>GIÁ TRỊ HĐ / PL</b> → <b>± Điều chỉnh</b> / <b>+ Thêm PL</b>. Điều chỉnh chung cả nhóm: <b>± Nhóm</b>.</li>
             <li>Phát sinh mới: <b>+ HĐ</b> (nhà thầu mới) hoặc <b>+ CP khác</b> (chi phí của nhóm không thuộc HĐ thầu phụ) – TĐ1 = 0.</li>
             <li>Bảng DT-CP ở TĐ2 <b>chỉ xem</b>, tự cộng từ chi tiết. Xong bấm <b>Trình duyệt TĐ2</b>.</li></ol></div>
           <div class="gd-step td3"><div class="gd-step-h"><span class="gd-pill td3">TĐ3</span>Quyết toán &amp; thanh toán</div><ol>
             <li>Bấm <b>số HĐ</b> → ô <b>TĐ3</b> từng HĐ / PL: nhập số quyết toán → <b>Lưu QT</b> (chưa nhập = lấy TĐ2). Cả nhóm: <b>QT nhóm</b>.</li>
-            <li>Thanh toán (mọi TĐ): trong HĐ bấm <b>+ Tạm ứng</b> · <b>+ Đợt thanh toán</b> · <b>+ Quyết toán</b>.</li>
+            <li>Thanh toán (mọi TĐ): trong HĐ chọn thẻ <b>THANH TOÁN</b> (hoặc bấm ô "Giá trị thanh toán") → <b>+ Tạm ứng</b> · <b>+ Đợt thanh toán</b> · <b>+ Quyết toán</b>.</li>
             <li>Mua lẻ của gói (TĐ1, TĐ2): <b>＋ Thêm chi phí</b>, chọn ô <b>Thuộc gói / khoản</b>.</li></ol></div>
         </div>
         <h3 class="gd-h3">B. Lương / Gián tiếp / Tài chính – nút <b>Chi tiết ›</b></h3>
@@ -611,8 +614,8 @@
         </div>
         <h3 class="gd-h3">C. CP khác &amp; D. Khoá – mở khoá</h3>
         <div class="gd-grid gd-grid2">
-          <div class="gd-rule"><span class="gd-ico">🧱</span><b>Gói → Phần việc → HĐ</b><p>Ở dòng nhóm (Thầu phụ, Vật tư chính / phụ…) bấm <b>HĐ ›</b>. Dòng gói bấm <b>+ Phần việc</b>: chia gói thành phần việc (tên, thầu phụ / nhà cung cấp, <span class="pv-st pv-s0">Chưa có</span> / <span class="pv-st pv-s1">Dự kiến</span> / <span class="pv-st pv-s2">Đã ký HĐ</span>, giá trị trước VAT). Bảng tự hiện <b>Còn lại chưa giao</b>; tổng phần việc vượt gói thì gói <b>tự tăng</b> (người nhập: chờ duyệt) và báo chuông. TĐ2: bấm <b>+ HĐ</b> ở dòng phần việc → tự điền đối tác, giá trị; lưu xong phần việc thành Đã ký HĐ, giá trị theo HĐ + PL.</p></div>
-          <div class="gd-rule"><span class="gd-ico">🧾</span><b>CP khác</b><p><b>HĐ ›</b> → <b>+ CP khác</b>: nội dung, giá trị, VAT (tính từ TĐ đang chọn). Bấm <b>tên CP khác</b> để mở: sửa giá trị, điều chỉnh (TĐ2), chốt (TĐ3, trống = TĐ2) và bảng <b>Thanh toán</b> (<b>+ Thanh toán</b>, Xoá).</p></div>
+          <div class="gd-rule"><span class="gd-ico">🧱</span><b>Gói → Phần việc → HĐ</b><p>Ở dòng nhóm (Thầu phụ, Vật tư chính / phụ…) bấm <b>HĐ ›</b>. Dòng gói → <b>Thao tác ▾</b> → <b>+ Phần việc</b>: chia gói thành phần việc (tên, thầu phụ / nhà cung cấp, <span class="pv-st pv-s0">Chưa có</span> / <span class="pv-st pv-s1">Dự kiến</span> / <span class="pv-st pv-s2">Đã ký HĐ</span>, giá trị trước VAT). Bảng tự hiện <b>Còn lại chưa giao</b> = gói − phần việc − mua lẻ đã chi. Tổng phần việc vượt gói thì gói <b>tự tăng</b> (người nhập: chờ duyệt) và báo 🔔; phần việc giảm lại thì phần đã tự tăng <b>tự giảm</b> (± Gói nhập tay giữ nguyên). TĐ2: dòng phần việc → <b>Thao tác ▾</b> → <b>+ Hợp đồng</b> (hoặc Sửa → Đã ký HĐ → <b>+ Tạo HĐ mới</b>) → tự điền đối tác, giá trị; lưu xong phần việc thành <span class="pv-st pv-s2">Đã ký HĐ</span>, giá trị theo HĐ tại TĐ đang xem (TĐ1 ký · TĐ2 sau điều chỉnh · TĐ3 quyết toán, VAT theo HĐ).</p></div>
+          <div class="gd-rule"><span class="gd-ico">🧾</span><b>CP khác</b><p><b>HĐ ›</b> → <b>+ CP khác</b>: nội dung, giá trị, VAT (tính từ TĐ đang chọn). Bấm <b>tên CP khác</b> để mở 2 thẻ: <b>GIÁ TRỊ</b> (sửa giá trị, điều chỉnh TĐ2, chốt TĐ3 – trống = TĐ2) và <b>THANH TOÁN</b> (<b>+ Thanh toán</b>, Sửa, Xoá).</p></div>
           <div class="gd-rule"><span class="gd-ico">🔐</span><b>Trình duyệt &amp; khoá</b><p>Mỗi TĐ xong bấm <b>Trình duyệt</b> → người duyệt <b>Duyệt</b> (khoá) hoặc Trả lại. Gặp khoá khi sửa: nhập <b>Passcode</b> 1 lần là mở rồi làm tiếp (TĐ mở cần trình lại; khoá số mở cho cả dự án tới khi <b>Khoá lại</b>).</p></div>
         </div>
         <div class="gd-ex">

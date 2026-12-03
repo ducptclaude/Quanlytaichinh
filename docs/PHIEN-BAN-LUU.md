@@ -11,7 +11,8 @@ Muốn quay lại: nhắn **"quay về bản chot-dd.mm.yy"**, **"quay về bả
 | **chot-20.11.26** | V01.20.11.26 | `40f1f0a` | 20/11/2026 | Đẩy lại bản tiền tệ VND/USD/EUR (Railway chưa nhận V10 hôm 19/11) |
 | **backup-qltc-V01.03.12.26** | V01.03.12.26 | `837ec5d` | 03/12/2026 | NHÁNH BACKUP: mã V01.03.12.26 + thư mục ban-luu/ (zip mã nguồn, README, MO-TA-BAN-LUU) |
 | **luu-toan-bo-03.12.26-09h19** | V01.03.12.26 | `570b58e` | 03/12/2026 | ĐIỂM LƯU TOÀN BỘ MÃ theo yêu cầu (đến V01.03.12.26: phần việc ↔ HĐ, gói tự tăng/giảm, hộp HĐ 2 thẻ, nút Thao tác, màu TĐ, dọn mã bàn giao) |
-| **chot-03.12.26** | V01.03.12.26 | (mới nhất) | 03/12/2026 | Số giữa vòng tròn Cơ cấu chi phí không tràn |
+| **chot-03.12.26** | V02.03.12.26 | (mới nhất) | 03/12/2026 | Số giữa vòng tròn không tràn + Hướng dẫn cập nhật + PDF hướng dẫn nhập liệu |
+| phien-03.12.26-13h08 | V01.03.12.26 | `57a796b` | 03/12/2026 | Trước khi cập nhật Hướng dẫn + làm PDF |
 | phien-03.12.26-08h30 | V24.01.12.26 | `c9b244d` | 03/12/2026 | Đầu phiên 03/12 |
 | **chot-01.12.26** | V24.01.12.26 | `c9b244d` | 01/12/2026 | Phần việc gộp vào Chi phí › HĐ › (nối 2 chiều, gói tự giảm, còn lại chưa giao đúng) + dọn mã / tài liệu bàn giao (PR #1) + Thông báo = nút chuông |
 | phien-01.12.26-14h35 | V01.01.12.26 | `ce961a9` | 01/12/2026 | Trước khi đổi Thông báo thành nút chuông |

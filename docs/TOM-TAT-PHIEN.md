@@ -2,6 +2,11 @@
 
 > Mục mới nhất ở trên cùng. Phần "PROJECT PROFIT" bên dưới là tóm tắt gốc đi kèm gói bàn giao (repo cũ `TuLee116/...`), giữ để tham khảo.
 
+## V02.03.12.26 – Cập nhật trang Hướng dẫn + tài liệu PDF "Hướng dẫn nhập liệu Doanh thu – Chi phí"
+- Trang Hướng dẫn (mục 3 Chi phí): theo giao diện mới – "Thao tác ▾" (+ Phần việc / + Hợp đồng / ± Gói / Đóng gói), hộp HĐ 2 thẻ GIÁ TRỊ HĐ / PL · THANH TOÁN, CP khác 2 thẻ, phần việc (còn lại chưa giao = gói − phần việc − mua lẻ, tự tăng / tự giảm, + Tạo HĐ mới, giá trị theo HĐ tại TĐ), gói đóng; "Đọc màu": màu TĐ1/2/3, nhãn phần việc, chuông 🔔.
+- PDF 16 trang (`public/tai-lieu/HUONG-DAN-NHAP-LIEU.pdf`, nút tải ở đầu trang Hướng dẫn, cần đăng nhập): quy tắc chung · Doanh thu 6 ảnh (chọn dự án/TĐ, HĐ/PL TĐ1, điều chỉnh TĐ2, quyết toán TĐ3, HT/QT, tiền về) · Chi phí 9 ảnh (trang Chi phí, Bảng DT-CP, Thêm chi phí, hộp HĐ › gói–phần việc, Sửa phần việc, HĐ đầu vào 2 thẻ, CP khác, Lương – khoản & + Chi) · công thức cần nhớ + ví dụ. Mỗi ảnh có số tròn đỏ + khung đỏ, chú thích bên dưới; dữ liệu mẫu.
+- Tạo lại tự động: `scripts/tao-huong-dan-pdf.js`.
+
 ## V01.03.12.26 – Vòng tròn "Cơ cấu chi phí": số tổng ở giữa không còn tràn
 - Đơn vị "Đồng" làm số tổng dài hơn lỗ tròn → chữ tự thu nhỏ theo độ dài (10–18px) cho vừa. Đã thử số 17 ký tự (1.354.509.431.000) vừa trên máy tính + iPhone.
 
